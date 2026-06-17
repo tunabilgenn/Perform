@@ -13,85 +13,89 @@
 <script src="topbar.js" defer></script>
 <style>
 :root {
-  --bg: #050506;
-  --bg-card: rgba(255,255,255,0.025);
-  --border: rgba(255,255,255,0.06);
-  --border-soft: rgba(255,255,255,0.04);
-  --text-primary: #FAFAFA;
-  --text-secondary: #B8B6B0;
-  --text-tertiary: #76746E;
-  --text-quaternary: #4D4B47;
-  --accent: #D4A5FF;
-  --accent-glow: rgba(212,165,255,0.25);
-  --success: #6BE3A4;
-  --warning: #F2C063;
-  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg:#050506; --bg-card:rgba(255,255,255,0.025); --border:rgba(255,255,255,0.06); --border-soft:rgba(255,255,255,0.04);
+  --text-primary:#FAFAFA; --text-secondary:#B8B6B0; --text-tertiary:#76746E; --text-quaternary:#4D4B47;
+  --accent:#D4A5FF; --success:#6BE3A4; --warning:#F2C063; --danger:#FF6B6B;
+  --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
-* { box-sizing: border-box; }
-html, body { margin:0; padding:0; background:var(--bg); color:var(--text-secondary); font-family:var(--font); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--text-secondary); font-family:var(--font); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
 body { min-height:100vh; overflow-x:hidden; }
-body::before { content:''; position:fixed; inset:0; background: radial-gradient(60% 50% at 75% 20%, rgba(212,165,255,0.12) 0%, transparent 60%), radial-gradient(50% 40% at 25% 85%, rgba(180,200,220,0.06) 0%, transparent 60%); filter:blur(40px); pointer-events:none; z-index:0; animation:drift 36s ease-in-out infinite alternate; }
-body::after { content:''; position:fixed; inset:0; background-image:radial-gradient(rgba(255,255,255,0.014) 1px, transparent 1px); background-size:3px 3px; pointer-events:none; z-index:1; }
+body::before { content:''; position:fixed; inset:0; background:radial-gradient(60% 50% at 75% 20%,rgba(212,165,255,0.12) 0%,transparent 60%),radial-gradient(50% 40% at 25% 85%,rgba(180,200,220,0.06) 0%,transparent 60%); filter:blur(40px); pointer-events:none; z-index:0; animation:drift 36s ease-in-out infinite alternate; }
+body::after { content:''; position:fixed; inset:0; background-image:radial-gradient(rgba(255,255,255,0.014) 1px,transparent 1px); background-size:3px 3px; pointer-events:none; z-index:1; }
 @keyframes drift { 0%{transform:translate(0,0)} 100%{transform:translate(-2%,2%)} }
-
-main { position:relative; z-index:2; max-width:720px; margin:0 auto; padding:56px 20px 100px; padding-top:max(56px, env(safe-area-inset-top, 56px)); }
-
-.page-title { margin:0 0 24px; font-size:26px; font-weight:700; letter-spacing:-0.025em; background:linear-gradient(180deg, #FFFFFF 0%, #D4A5FF 140%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-
+main { position:relative; z-index:2; max-width:720px; margin:0 auto; padding:56px 20px 100px; padding-top:max(56px,env(safe-area-inset-top,56px)); }
+.page-title { margin:0 0 6px; font-size:26px; font-weight:700; letter-spacing:-0.025em; background:linear-gradient(180deg,#FFFFFF 0%,#D4A5FF 140%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.page-sub { margin:0 0 24px; font-size:12px; color:var(--text-tertiary); }
 .section-title { font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-tertiary); margin:0 4px 14px; display:flex; align-items:center; gap:12px; }
 .section-title::before { content:'≡'; font-size:14px; opacity:0.5; }
+.card { background:var(--bg-card); border-radius:18px; padding:20px; margin-bottom:20px; box-shadow:0 1px 0 0 rgba(255,255,255,0.05) inset,0 8px 30px rgba(0,0,0,0.35); }
 
-/* Card */
-.card { background:var(--bg-card); border-radius:18px; padding:20px; margin-bottom:20px; box-shadow:0 1px 0 0 rgba(255,255,255,0.05) inset, 0 8px 30px rgba(0,0,0,0.35); }
+/* Assessment */
+.assess-intro { text-align:center; padding:8px 0 4px; }
+.assess-icon { font-size:40px; margin-bottom:10px; }
+.assess-q { margin-bottom:22px; }
+.assess-q-text { font-size:14.5px; font-weight:600; color:var(--text-primary); margin-bottom:10px; }
+.assess-q-num { font-size:10px; font-family:var(--font-mono); color:var(--accent); letter-spacing:0.1em; }
+.opt { display:block; width:100%; text-align:left; padding:13px 16px; margin-bottom:8px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--text-secondary); font-family:inherit; font-size:13.5px; cursor:pointer; transition:all 0.15s; }
+.opt:hover { border-color:rgba(212,165,255,0.3); background:rgba(212,165,255,0.05); }
+.opt.sel { border-color:var(--accent); background:rgba(212,165,255,0.12); color:var(--text-primary); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--text-secondary); font-family:inherit; font-size:13px; cursor:pointer; transition:all 0.15s; }
+.chip.sel { border-color:var(--accent); background:rgba(212,165,255,0.12); color:var(--text-primary); }
+.btn-primary { width:100%; padding:14px; border-radius:14px; border:none; background:var(--accent); color:#1a0a2a; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
+.btn-primary:hover { filter:brightness(1.08); }
+.btn-primary:disabled { opacity:0.4; cursor:not-allowed; }
+.btn-ghost { width:100%; padding:11px; border-radius:12px; border:1px solid var(--border); background:transparent; color:var(--text-tertiary); font-family:inherit; font-size:12.5px; cursor:pointer; margin-top:8px; }
+.btn-ghost:hover { color:var(--text-secondary); border-color:var(--border-soft); }
 
-/* Completion ring */
-.ring-wrap { position:relative; width:140px; margin:0 auto 16px; aspect-ratio:1; }
+/* Skin type result */
+.type-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(212,165,255,0.12); border:1px solid rgba(212,165,255,0.3); color:var(--accent); font-weight:800; font-size:15px; letter-spacing:0.08em; font-family:var(--font-mono); }
+.type-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; margin-top:12px; }
+.type-traits { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.trait { padding:4px 10px; border-radius:8px; background:rgba(255,255,255,0.04); font-size:11px; color:var(--text-secondary); }
+
+/* Ring */
+.ring-wrap { position:relative; width:130px; margin:0 auto 14px; aspect-ratio:1; }
 .ring-svg { width:100%; height:100%; transform:rotate(-90deg); }
 .ring-track { fill:none; stroke:rgba(255,255,255,0.05); stroke-width:8; }
-.ring-fill { fill:none; stroke:var(--accent); stroke-width:8; stroke-linecap:round; stroke-dasharray:301.6; stroke-dashoffset:301.6; transition:stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1); }
+.ring-fill { fill:none; stroke:var(--accent); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1); }
 .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.ring-num { font-size:36px; font-weight:700; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; }
-.ring-label { font-size:9px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-tertiary); margin-top:6px; }
-
-/* Streak */
-.streak { text-align:center; margin-bottom:20px; }
-.streak-num { font-size:18px; font-weight:700; color:var(--accent); }
+.ring-num { font-size:34px; font-weight:700; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; }
+.ring-label { font-size:9px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-tertiary); margin-top:5px; }
+.streak { text-align:center; }
+.streak-num { font-size:16px; font-weight:700; color:var(--accent); }
 .streak-label { font-size:11px; color:var(--text-tertiary); }
 
-/* Routine checklist */
+/* Routine */
 .routine-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
 .routine-title { font-size:14px; font-weight:700; color:var(--text-primary); }
 .routine-count { font-size:12px; font-family:var(--font-mono); color:var(--text-tertiary); }
+.r-item { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-soft); }
+.r-item:last-child { border-bottom:none; }
+.r-check { width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.15); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; flex-shrink:0; color:transparent; font-size:13px; margin-top:1px; }
+.r-check.done { background:var(--accent); border-color:var(--accent); color:#1a0a2a; }
+.r-info { flex:1; min-width:0; }
+.r-name { font-size:13.5px; font-weight:600; color:var(--text-primary); }
+.r-name.done-text { text-decoration:line-through; color:var(--text-tertiary); }
+.r-note { font-size:11px; color:var(--text-tertiary); margin-top:1px; }
+.r-freq { display:inline-block; font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); background:rgba(212,165,255,0.1); padding:2px 7px; border-radius:6px; margin-top:4px; }
 
-.routine-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-soft); }
-.routine-item:last-child { border-bottom:none; }
-.routine-check { width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.15); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; flex-shrink:0; color:transparent; font-size:13px; }
-.routine-check.done { background:var(--accent); border-color:var(--accent); color:#000; }
-.routine-info { flex:1; min-width:0; }
-.routine-name { font-size:13.5px; font-weight:600; color:var(--text-primary); }
-.routine-name.done-text { text-decoration:line-through; color:var(--text-tertiary); }
-.routine-note { font-size:11px; color:var(--text-tertiary); }
-.routine-del { width:28px; height:28px; border-radius:8px; border:none; background:transparent; color:var(--text-quaternary); cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
-.routine-del:hover { background:rgba(255,107,107,0.1); color:#FF6B6B; }
+/* Tips / warnings */
+.tip { display:flex; gap:10px; padding:11px 0; border-bottom:1px solid var(--border-soft); font-size:12.5px; color:var(--text-secondary); line-height:1.5; }
+.tip:last-child { border-bottom:none; }
+.tip-icon { flex-shrink:0; }
 
-/* Add item */
-.add-row { display:flex; gap:8px; margin-top:10px; }
-.add-input { flex:1; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,0.25); color:var(--text-primary); font-family:inherit; font-size:13px; outline:none; }
-.add-input:focus { border-color:var(--accent); }
-.add-input::placeholder { color:var(--text-quaternary); }
-.add-btn { padding:10px 16px; border-radius:12px; border:none; background:var(--accent); color:#000; font-weight:700; font-size:13px; cursor:pointer; }
-.add-btn:hover { filter:brightness(1.1); }
-
-/* Hair wash tracker */
+/* Hair */
 .hair-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
 .hair-stat { background:rgba(255,255,255,0.02); border:1px solid var(--border-soft); border-radius:12px; padding:12px 8px; text-align:center; }
-.hair-stat-val { font-size:20px; font-weight:700; color:var(--text-primary); font-variant-numeric:tabular-nums; }
-.hair-stat-label { font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-tertiary); margin-top:2px; }
-.hair-wash-btn { width:100%; padding:14px; border-radius:14px; border:1px solid rgba(212,165,255,0.3); background:rgba(212,165,255,0.08); color:var(--accent); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:all 0.15s; }
+.hair-stat-val { font-size:19px; font-weight:700; color:var(--text-primary); }
+.hair-stat-label { font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-tertiary); margin-top:2px; }
+.hair-wash-btn { width:100%; padding:14px; border-radius:14px; border:1px solid rgba(212,165,255,0.3); background:rgba(212,165,255,0.08); color:var(--accent); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
 .hair-wash-btn:hover { background:rgba(212,165,255,0.15); }
 
-/* Product shelf */
+/* Products */
 .product { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-soft); }
 .product:last-child { border-bottom:none; }
 .product-cat { width:32px; height:32px; border-radius:10px; background:rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
@@ -100,93 +104,103 @@ main { position:relative; z-index:2; max-width:720px; margin:0 auto; padding:56p
 .product-meta { font-size:11px; color:var(--text-tertiary); }
 .product-low { padding:4px 10px; border-radius:999px; border:1px solid transparent; background:transparent; color:var(--text-quaternary); font-size:10px; font-weight:700; cursor:pointer; white-space:nowrap; }
 .product-low.is-low { border-color:rgba(242,192,99,0.4); background:rgba(242,192,99,0.08); color:var(--warning); }
-.product-del { width:28px; height:28px; border-radius:8px; border:none; background:transparent; color:var(--text-quaternary); cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
-.product-del:hover { background:rgba(255,107,107,0.1); color:#FF6B6B; }
-
-.add-product-row { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:10px; }
-.add-product-name { padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,0.25); color:var(--text-primary); font-family:inherit; font-size:13px; outline:none; }
-.add-product-name:focus { border-color:var(--accent); }
-.add-product-name::placeholder { color:var(--text-quaternary); }
-
+.product-del,.r-del { width:28px; height:28px; border-radius:8px; border:none; background:transparent; color:var(--text-quaternary); cursor:pointer; font-size:14px; flex-shrink:0; }
+.product-del:hover,.r-del:hover { background:rgba(255,107,107,0.1); color:var(--danger); }
+.add-row { display:flex; gap:8px; margin-top:12px; }
+.add-input { flex:1; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,0.25); color:var(--text-primary); font-family:inherit; font-size:13px; outline:none; }
+.add-input:focus { border-color:var(--accent); }
+.add-input::placeholder { color:var(--text-quaternary); }
+.add-btn { padding:10px 16px; border-radius:12px; border:none; background:var(--accent); color:#1a0a2a; font-weight:700; font-size:13px; cursor:pointer; }
+.hidden { display:none !important; }
 ::selection { background:rgba(212,165,255,0.3); color:var(--text-primary); }
 </style>
 </head>
 <body>
 <main>
   <h1 class="page-title">Bakım</h1>
+  <p class="page-sub" id="pageSub">Bilim bazlı cilt &amp; saç bakım takibi</p>
 
-  <!-- Completion ring + streak -->
-  <div class="card" style="text-align:center">
-    <div class="ring-wrap">
-      <svg class="ring-svg" viewBox="0 0 100 100">
-        <circle class="ring-track" cx="50" cy="50" r="48"/>
-        <circle class="ring-fill" cx="50" cy="50" r="48" id="ringFill"/>
-      </svg>
-      <div class="ring-center">
-        <div class="ring-num" id="ringPct">0%</div>
-        <div class="ring-label">tamamlandı</div>
+  <!-- ===== ASSESSMENT ===== -->
+  <div id="assessView" class="hidden">
+    <div class="card">
+      <div class="assess-intro">
+        <div class="assess-icon">🔬</div>
+        <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:6px">Cilt Tipi Analizi</div>
+        <div style="font-size:12.5px;color:var(--text-tertiary);max-width:340px;margin:0 auto;line-height:1.55">Baumann Cilt Tipi Sistemi'ne göre 4 eksende ölçüyoruz (Kuru/Yağlı, Hassas/Dayanıklı, Lekeli/Lekesiz, Yaşlanma). Sonuca göre sana özel, kanıta dayalı rutin oluşturacağım.</div>
       </div>
     </div>
-    <div class="streak">
-      <span class="streak-num" id="streakNum">0</span>
-      <span class="streak-label"> gün üst üste</span>
+    <div class="card" id="questionsCard"></div>
+    <div class="card hidden" id="concernsCard">
+      <div class="assess-q-text">Cildinde öncelikli olarak neyi hedefliyorsun? <span style="color:var(--text-tertiary);font-weight:400">(birden fazla seçebilirsin)</span></div>
+      <div class="chips" id="skinConcerns"></div>
+      <div class="assess-q-text" style="margin-top:20px">Saç derisi tipin?</div>
+      <div class="chips" id="scalpType"></div>
+      <div class="assess-q-text" style="margin-top:20px">Saç sorunların? <span style="color:var(--text-tertiary);font-weight:400">(birden fazla)</span></div>
+      <div class="chips" id="hairConcerns"></div>
+      <button class="btn-primary" id="finishBtn" style="margin-top:20px">Rutinimi Oluştur</button>
     </div>
   </div>
 
-  <!-- Morning routine -->
-  <div class="section-title">Sabah Rutini</div>
-  <div class="card">
-    <div class="routine-head">
-      <span class="routine-title">☀️ Sabah</span>
-      <span class="routine-count" id="amCount">0/0</span>
+  <!-- ===== DASHBOARD ===== -->
+  <div id="dashView" class="hidden">
+    <!-- Profile + ring -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <span class="type-badge" id="typeBadge">—</span>
+        <span style="font-size:11px;color:var(--text-tertiary)" id="typeName"></span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap">
+        <div class="ring-wrap" style="margin:0">
+          <svg class="ring-svg" viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="46"/><circle class="ring-fill" cx="50" cy="50" r="46" id="ringFill"/></svg>
+          <div class="ring-center"><div class="ring-num" id="ringPct">0%</div><div class="ring-label">bugün</div></div>
+        </div>
+        <div class="streak"><div class="streak-num" id="streakNum">0</div><div class="streak-label">gün üst üste<br>tam rutin</div></div>
+      </div>
+      <div class="type-desc" id="typeDesc"></div>
+      <div class="type-traits" id="typeTraits"></div>
     </div>
-    <div id="amList"></div>
-    <div class="add-row">
-      <input type="text" class="add-input" id="amInput" placeholder="Adım ekle (ör: Güneş kremi)">
-      <button class="add-btn" id="amAdd">+</button>
-    </div>
-  </div>
 
-  <!-- Evening routine -->
-  <div class="section-title">Akşam Rutini</div>
-  <div class="card">
-    <div class="routine-head">
-      <span class="routine-title">🌙 Akşam</span>
-      <span class="routine-count" id="pmCount">0/0</span>
+    <!-- Morning -->
+    <div class="section-title">Sabah Rutini</div>
+    <div class="card">
+      <div class="routine-head"><span class="routine-title">☀️ Sabah</span><span class="routine-count" id="amCount">0/0</span></div>
+      <div id="amList"></div>
+      <div class="add-row"><input class="add-input" id="amInput" placeholder="Adım ekle"><button class="add-btn" id="amAdd">+</button></div>
     </div>
-    <div id="pmList"></div>
-    <div class="add-row">
-      <input type="text" class="add-input" id="pmInput" placeholder="Adım ekle (ör: Retinol)">
-      <button class="add-btn" id="pmAdd">+</button>
-    </div>
-  </div>
 
-  <!-- Hair care -->
-  <div class="section-title">Saç Bakımı</div>
-  <div class="card">
-    <div class="hair-stats">
-      <div class="hair-stat"><div class="hair-stat-val" id="hairLast">—</div><div class="hair-stat-label">Son yıkama</div></div>
-      <div class="hair-stat"><div class="hair-stat-val" id="hairFreq">—</div><div class="hair-stat-label">Ort. sıklık</div></div>
-      <div class="hair-stat"><div class="hair-stat-val" id="hairTotal">0</div><div class="hair-stat-label">Bu ay</div></div>
+    <!-- Evening -->
+    <div class="section-title">Akşam Rutini</div>
+    <div class="card">
+      <div class="routine-head"><span class="routine-title">🌙 Akşam</span><span class="routine-count" id="pmCount">0/0</span></div>
+      <div id="pmList"></div>
+      <div class="add-row"><input class="add-input" id="pmInput" placeholder="Adım ekle"><button class="add-btn" id="pmAdd">+</button></div>
     </div>
-    <button class="hair-wash-btn" id="hairWashBtn">🚿 Bugün yıkadım</button>
-    <div id="hairItems" style="margin-top:14px"></div>
-    <div class="add-row" style="margin-top:10px">
-      <input type="text" class="add-input" id="hairInput" placeholder="Saç ürünü ekle (ör: Saç maskesi)">
-      <button class="add-btn" id="hairAdd">+</button>
-    </div>
-  </div>
 
-  <!-- Product shelf -->
-  <div class="section-title">Ürün Rafı</div>
-  <div class="card">
-    <div id="productList"></div>
-    <div class="add-product-row">
-      <input type="text" class="add-product-name" id="productInput" placeholder="Ürün adı (ör: CeraVe Nemlendirici)">
-      <button class="add-btn" id="productAdd">+</button>
-    </div>
-  </div>
+    <!-- Tips -->
+    <div class="section-title">Bilimsel Notlar &amp; Uyarılar</div>
+    <div class="card"><div id="tipsList"></div></div>
 
+    <!-- Hair -->
+    <div class="section-title">Saç Bakımı</div>
+    <div class="card">
+      <div class="hair-stats">
+        <div class="hair-stat"><div class="hair-stat-val" id="hairLast">—</div><div class="hair-stat-label">Son yıkama</div></div>
+        <div class="hair-stat"><div class="hair-stat-val" id="hairFreq">—</div><div class="hair-stat-label">Ort. sıklık</div></div>
+        <div class="hair-stat"><div class="hair-stat-val" id="hairTotal">0</div><div class="hair-stat-label">Bu ay</div></div>
+      </div>
+      <div id="hairRec" style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;padding:11px 14px;background:rgba(212,165,255,0.06);border-radius:12px;border:1px solid rgba(212,165,255,0.15)"></div>
+      <button class="hair-wash-btn" id="hairWashBtn">🚿 Bugün yıkadım</button>
+    </div>
+
+    <!-- Products -->
+    <div class="section-title">Ürün Rafı</div>
+    <div class="card">
+      <div id="productList"></div>
+      <div class="add-row"><input class="add-input" id="productInput" placeholder="Ürün adı (ör: CeraVe Nemlendirici)"><button class="add-btn" id="productAdd">+</button></div>
+    </div>
+
+    <button class="btn-ghost" id="retakeBtn">Cilt analizini yeniden yap</button>
+  </div>
 </main>
 
 <script>
@@ -194,57 +208,160 @@ main { position:relative; z-index:2; max-width:720px; margin:0 auto; padding:56p
   'use strict';
   const KEY = 'care_v1';
   const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uid = () => Math.random().toString(36).slice(2,10);
+  const slug = s => 'r_' + s.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi,'').slice(0,16);
+  function today() { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
-  const DEFAULTS = {
-    am: [
-      { id: 'am1', name: 'Yüz yıkama', done: {} },
-      { id: 'am2', name: 'Tonik', done: {} },
-      { id: 'am3', name: 'Serum (Vitamin C)', done: {} },
-      { id: 'am4', name: 'Nemlendirici', done: {} },
-      { id: 'am5', name: 'Güneş kremi (SPF)', done: {} },
-      { id: 'am6', name: 'Göz kremi', done: {} },
-    ],
-    pm: [
-      { id: 'pm1', name: 'Makyaj temizleme', done: {} },
-      { id: 'pm2', name: 'Yüz yıkama', done: {} },
-      { id: 'pm3', name: 'Tonik', done: {} },
-      { id: 'pm4', name: 'Retinol / aktif serum', done: {} },
-      { id: 'pm5', name: 'Nemlendirici', done: {} },
-      { id: 'pm6', name: 'Dudak bakımı', done: {} },
-    ],
-    hair: {
-      washes: [],
-      items: [
-        { id: 'h1', name: 'Saç yağı', done: {} },
-        { id: 'h2', name: 'Saç maskesi', done: {} },
-      ],
-    },
-    products: [],
+  // ---------- Assessment questions (condensed Baumann) ----------
+  const QUESTIONS = [
+    { axis:'DO', q:'Gün ortasında cildin nasıl görünür?', opts:[['Parlak, yağlı (özellikle T-bölgesi)',2],['Normal, dengeli',0],['Kuru, bazen pul pul',-2]] },
+    { axis:'DO', q:'Gözeneklerin nasıl?', opts:[['Belirgin / büyük',1],['Orta',0],['Neredeyse görünmez',-1]] },
+    { axis:'DO', q:'Yıkadıktan sonra nemlendirici sürmezsen?', opts:[['Cilt yine yağlanır',2],['Normal kalır',0],['Gerginlik / kuruluk',-2]] },
+    { axis:'SR', q:'Yeni ürün denediğinde kızarıklık/yanma olur mu?', opts:[['Sık sık',2],['Ara sıra',0],['Nadiren',-2]] },
+    { axis:'SR', q:'Akne, egzama veya rozasea gibi sorunların var mı?', opts:[['Evet, sık',2],['Ara sıra',0],['Hayır',-2]] },
+    { axis:'PN', q:'Sivilce veya güneş sonrası koyu iz kalır mı?', opts:[['Evet, belirgin ve kalıcı',2],['Hafif',0],['Hayır',-2]] },
+    { axis:'PN', q:'Cilt tonun düzgün mü?', opts:[['Lekeli / düzensiz',2],['Hafif düzensiz',0],['Düzgün',-2]] },
+    { axis:'WT', q:'Yaş aralığın?', opts:[['45+',2],['35–45',1],['25–35',0],['25 altı',-2]] },
+    { axis:'WT', q:'İnce çizgi / kırışıklık durumun?', opts:[['Belirgin',2],['Yeni başlıyor',0],['Yok',-2]] },
+    { axis:'WT', q:'Yaşam boyu güneşte geçirdiğin zaman?', opts:[['Çok (korunmasız)',1],['Orta',0],['Az / korunaklı',-1]] },
+  ];
+  const SKIN_CONCERNS = ['Akne','Koyu lekeler','Kırışıklık','Kızarıklık','Gözenekler','Göz altı','Kuruluk'];
+  const SCALP_TYPES = ['Yağlı','Normal','Kuru'];
+  const HAIR_CONCERNS = ['Kepek','Dökülme','Kuruluk/yıpranma','Yağlanma','Yok'];
+
+  const AXIS_NAMES = {
+    O:'Yağlı', D:'Kuru', S:'Hassas', R:'Dayanıklı', P:'Lekeli', N:'Lekesiz', W:'Yaşlanma eğilimli', T:'Genç/sıkı'
   };
 
+  let answers = {};        // qIndex -> value
+  let selConcerns = [];
+  let selScalp = 'Normal';
+  let selHair = [];
+
+  // ---------- Storage ----------
   function load() {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
-      const d = JSON.parse(raw);
-      if (!d.am) d.am = DEFAULTS.am;
-      if (!d.pm) d.pm = DEFAULTS.pm;
-      if (!d.hair) d.hair = { washes: [], items: [] };
-      if (!d.products) d.products = [];
-      return d;
-    } catch { return JSON.parse(JSON.stringify(DEFAULTS)); }
+    try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch {}
+    return null;
   }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
 
-  function today() {
-    const d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  // ---------- Skin type computation ----------
+  function computeType() {
+    const tally = { DO:0, SR:0, PN:0, WT:0 };
+    QUESTIONS.forEach((q,i) => { if (answers[i] != null) tally[q.axis] += answers[i]; });
+    return (tally.DO>0?'O':'D') + (tally.SR>0?'S':'R') + (tally.PN>0?'P':'N') + (tally.WT>0?'W':'T');
   }
-  function uid() { return Math.random().toString(36).slice(2, 10); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-  // ---- Render routines ----
-  function renderRoutine(listEl, countEl, items, prefix) {
+  // ---------- Evidence-based routine generator ----------
+  function generateRoutine(type, concerns, scalp, hairC) {
+    const [oil, sens, pig, age] = type.split('');
+    const am = [], pm = [], tips = [];
+    const C = c => concerns.indexOf(c) !== -1;
+
+    // Cleanser
+    const cleanser = oil==='O' ? 'Jel / köpük temizleyici' : oil==='D' ? 'Kremsi / nazik temizleyici' : 'Nazik temizleyici';
+    const cleanserNote = sens==='S' ? 'Parfümsüz, sülfatsız tercih et' : '';
+    am.push({ name:'Temizleyici', note:cleanser+(cleanserNote?' · '+cleanserNote:''), freq:'her gün' });
+    pm.push({ name: oil==='O'?'Çift temizlik (yağ + jel)':'Temizleyici', note:cleanser, freq:'her gün' });
+
+    // AM antioxidant
+    if (pig==='P' || age==='W') am.push({ name:'C Vitamini serumu', note:'Antioksidan + leke/parlaklık (sabah)', freq:'her sabah' });
+
+    // Niacinamide for oily/pores/redness
+    if (oil==='O' || C('Gözenekler') || C('Kızarıklık')) am.push({ name:'Niasinamid serumu', note:'Sebum dengesi, gözenek, kızarıklık', freq:'her gün' });
+
+    // Moisturizer
+    const moist = oil==='O' ? 'Hafif / oil-free nemlendirici' : oil==='D' ? 'Zengin nemlendirici (seramid + hyaluronik asit)' : 'Nemlendirici (seramid)';
+    am.push({ name:'Nemlendirici', note:moist, freq:'her gün' });
+    pm.push({ name:'Nemlendirici', note:moist, freq:'her gün' });
+
+    // SPF — non-negotiable
+    am.push({ name:'Güneş kremi SPF 30+', note:'Her sabah, kapalı havada bile — bilimin 1 numaralı kuralı', freq:'her sabah' });
+
+    // PM actives
+    if (age==='W') pm.push({ name:'Retinoid (retinol)', note:'Kırışıklık/yenilenme. Haftada 2 başla, yavaş artır', freq:'2-3x / hafta' });
+    if (oil==='O' || C('Akne') || C('Gözenekler')) pm.push({ name:'BHA / Salisilik asit', note:'Gözenek içi temizlik, akne', freq:'2-3x / hafta' });
+    if (pig==='P' || C('Koyu lekeler')) pm.push({ name: sens==='S'?'Azelaik asit':'Azelaik asit / Alfa arbutin', note:'Leke açıcı, hassas ciltte bile güvenli', freq:'her gün' });
+    if (C('Göz altı')) { am.push({ name:'Göz kremi', note:'Kafein / peptit', freq:'her gün' }); }
+
+    // Hydration boost for dry
+    if (oil==='D' || C('Kuruluk')) pm.push({ name:'Hyaluronik asit serumu', note:'Nemli cilde uygula, üstüne nemlendirici', freq:'her gün' });
+
+    // ---- Tips / warnings (evidence-based) ----
+    tips.push({ icon:'☀️', text:'Güneş kremi olmadan aktif (retinoid/asit/C vitamini) kullanma — ışık hasarını artırır.' });
+    tips.push({ icon:'⚠️', text:'Retinoid ile AHA/BHA asitleri AYNI gece kullanma. Farklı gecelere böl.' });
+    tips.push({ icon:'⚠️', text:'C Vitamini sabah, retinoid akşam — birlikte etkinlikleri düşer.' });
+    if (sens==='S') tips.push({ icon:'🧪', text:'Hassas cilt: yeni ürünü tek tek ekle ve 2-3 gün patch-test yap (kol içi).' });
+    if (age==='W') tips.push({ icon:'📈', text:'Retinoidi yavaş artır: ilk 2 hafta haftada 2, sonra kademeli. Tahriş olursa ara ver.' });
+    tips.push({ icon:'⏱️', text:'Yeni rutinde sonuç için 8-12 hafta sabret — cilt döngüsü ~28 gün.' });
+
+    const mk = arr => arr.map(s => ({ id: slug(s.name), name:s.name, note:s.note, freq:s.freq, done:{} }));
+    return { am: mk(am), pm: mk(pm), tips };
+  }
+
+  function hairRecommendation(scalp, hairC) {
+    const has = c => (hairC||[]).indexOf(c) !== -1;
+    let recs = [];
+    if (scalp === 'Yağlı') recs.push('Saç derisi yağlı: 2 günde 1 yıka, hafif/şeffaf şampuan kullan, yağı saç diplerine sürme.');
+    else if (scalp === 'Kuru') recs.push('Saç derisi kuru: haftada 2-3 yıka, sülfatsız şampuan + haftalık nemlendirici maske.');
+    else recs.push('Normal saç derisi: haftada 3-4 yıkama dengeli bir aralık.');
+    if (has('Kepek')) recs.push('Kepek: çinko piritiyon veya ketokonazollü anti-kepek şampuan haftada 2.');
+    if (has('Dökülme')) recs.push('Dökülme: nazik tarama, sıkı toka takma; kalıcı dökülmede minoksidil için dermatolog.');
+    if (has('Kuruluk/yıpranma')) recs.push('Yıpranma: ısı korumasız fön/maşa kullanma, uçlara leave-in/yağ.');
+    return recs.join(' ');
+  }
+
+  // ---------- Render: assessment ----------
+  function renderAssessment() {
+    const qc = $('questionsCard');
+    qc.innerHTML = QUESTIONS.map((q,i) => `
+      <div class="assess-q">
+        <div class="assess-q-num">SORU ${i+1}/${QUESTIONS.length}</div>
+        <div class="assess-q-text">${esc(q.q)}</div>
+        ${q.opts.map((o,j) => `<button class="opt${answers[i]===o[1]?' sel':''}" data-q="${i}" data-v="${o[1]}">${esc(o[0])}</button>`).join('')}
+      </div>`).join('');
+    // re-apply selected
+    qc.querySelectorAll('.opt').forEach(b => {
+      if (answers[b.dataset.q] != null && Number(b.dataset.v) === answers[b.dataset.q]) b.classList.add('sel');
+      b.addEventListener('click', () => {
+        const qi = b.dataset.q;
+        answers[qi] = Number(b.dataset.v);
+        qc.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x => x.classList.remove('sel'));
+        b.classList.add('sel');
+        maybeShowConcerns();
+      });
+    });
+    renderChips('skinConcerns', SKIN_CONCERNS, selConcerns, true);
+    renderChips('scalpType', SCALP_TYPES, [selScalp], false, v => { selScalp = v; });
+    renderChips('hairConcerns', HAIR_CONCERNS, selHair, true);
+  }
+
+  function renderChips(elId, items, selArr, multi, onPick) {
+    const el = $(elId);
+    el.innerHTML = items.map(it => `<button class="chip ${selArr.indexOf(it)!==-1?'sel':''}" data-v="${esc(it)}">${esc(it)}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+      const v = c.dataset.v;
+      if (multi) {
+        const idx = selArr.indexOf(v);
+        if (idx === -1) selArr.push(v); else selArr.splice(idx,1);
+        c.classList.toggle('sel');
+      } else {
+        el.querySelectorAll('.chip').forEach(x => x.classList.remove('sel'));
+        c.classList.add('sel');
+        if (onPick) onPick(v);
+      }
+    }));
+  }
+
+  function maybeShowConcerns() {
+    const allAnswered = QUESTIONS.every((_,i) => answers[i] != null);
+    $('concernsCard').classList.toggle('hidden', !allAnswered);
+    if (allAnswered) $('concernsCard').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+
+  // ---------- Render: dashboard ----------
+  function renderRoutineList(listEl, countEl, items) {
     const t = today();
     let done = 0;
     listEl.innerHTML = '';
@@ -252,197 +369,178 @@ main { position:relative; z-index:2; max-width:720px; margin:0 auto; padding:56p
       const isDone = item.done && item.done[t];
       if (isDone) done++;
       const row = document.createElement('div');
-      row.className = 'routine-item';
+      row.className = 'r-item';
       row.innerHTML = `
-        <button class="routine-check ${isDone ? 'done' : ''}" data-idx="${i}">✓</button>
-        <div class="routine-info">
-          <div class="routine-name ${isDone ? 'done-text' : ''}">${esc(item.name)}</div>
+        <button class="r-check ${isDone?'done':''}" data-idx="${i}">✓</button>
+        <div class="r-info">
+          <div class="r-name ${isDone?'done-text':''}">${esc(item.name)}</div>
+          ${item.note?`<div class="r-note">${esc(item.note)}</div>`:''}
+          ${item.freq?`<span class="r-freq">${esc(item.freq)}</span>`:''}
         </div>
-        <button class="routine-del" data-idx="${i}">×</button>`;
+        <button class="r-del" data-idx="${i}">×</button>`;
       listEl.appendChild(row);
     });
     countEl.textContent = done + '/' + items.length;
     return { done, total: items.length };
   }
 
-  function bindRoutine(listEl, addInput, addBtn, getItems, setItems) {
-    listEl.addEventListener('click', e => {
-      const checkBtn = e.target.closest('.routine-check');
-      const delBtn = e.target.closest('.routine-del');
-      if (checkBtn) {
-        const idx = Number(checkBtn.dataset.idx);
-        const d = load(); const items = getItems(d);
-        if (!items[idx].done) items[idx].done = {};
-        items[idx].done[today()] = !items[idx].done[today()];
-        setItems(d, items); save(d); renderAll();
-      }
-      if (delBtn) {
-        const idx = Number(delBtn.dataset.idx);
-        const d = load(); const items = getItems(d);
-        items.splice(idx, 1);
-        setItems(d, items); save(d); renderAll();
-      }
-    });
-    addBtn.addEventListener('click', () => {
-      const name = addInput.value.trim();
-      if (!name) return;
-      const d = load(); const items = getItems(d);
-      items.push({ id: uid(), name, done: {} });
-      setItems(d, items); save(d); renderAll();
-      addInput.value = '';
-    });
-    addInput.addEventListener('keydown', e => { if (e.key === 'Enter') addBtn.click(); });
-  }
-
-  // ---- Hair care ----
-  function renderHair(d) {
-    const washes = d.hair.washes || [];
-    const now = new Date();
-    const thisMonth = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
-    const monthCount = washes.filter(w => w.startsWith(thisMonth)).length;
-    $('hairTotal').textContent = String(monthCount);
-
-    if (washes.length > 0) {
-      const last = new Date(washes[washes.length - 1] + 'T12:00:00');
-      const days = Math.round((now - last) / 86400000);
-      $('hairLast').textContent = days === 0 ? 'Bugün' : days + ' gün';
-    } else { $('hairLast').textContent = '—'; }
-
-    if (washes.length >= 2) {
-      let gaps = [];
-      for (let i = 1; i < washes.length; i++) {
-        const a = new Date(washes[i-1] + 'T12:00:00'), b = new Date(washes[i] + 'T12:00:00');
-        gaps.push(Math.round((b - a) / 86400000));
-      }
-      const avg = Math.round(gaps.reduce((a,b) => a+b, 0) / gaps.length);
-      $('hairFreq').textContent = avg + ' gün';
-    } else { $('hairFreq').textContent = '—'; }
-
-    const washedToday = washes.includes(today());
-    $('hairWashBtn').textContent = washedToday ? '✓ Bugün yıkandı' : '🚿 Bugün yıkadım';
-    $('hairWashBtn').style.opacity = washedToday ? '0.5' : '1';
-
-    renderRoutine($('hairItems'), { textContent: '' }, d.hair.items || [], 'hair');
-  }
-
-  // ---- Products ----
-  function renderProducts(d) {
-    const el = $('productList');
-    el.innerHTML = '';
-    const cats = { yüz:'🧴', saç:'💇', vücut:'🧼', diğer:'📦' };
-    d.products.forEach((p, i) => {
-      const cat = (p.category || 'diğer').toLowerCase();
-      const icon = cats[cat] || '📦';
-      const row = document.createElement('div');
-      row.className = 'product';
-      row.innerHTML = `
-        <div class="product-cat">${icon}</div>
-        <div class="product-info">
-          <div class="product-name">${esc(p.name)}</div>
-          <div class="product-meta">${esc(p.category || 'Genel')}</div>
-        </div>
-        <button class="product-low ${p.low ? 'is-low' : ''}" data-idx="${i}">↓ Azalıyor</button>
-        <button class="product-del" data-idx="${i}">×</button>`;
-      el.appendChild(row);
-    });
-  }
-
-  // ---- Ring + Streak ----
-  function updateRing(amResult, pmResult) {
-    const total = amResult.total + pmResult.total;
-    const done = amResult.done + pmResult.done;
-    const pct = total > 0 ? Math.round(100 * done / total) : 0;
+  function updateRing(am, pm) {
+    const total = am.total + pm.total, done = am.done + pm.done;
+    const pct = total>0 ? Math.round(100*done/total) : 0;
     $('ringPct').textContent = pct + '%';
-    const C = 2 * Math.PI * 48;
-    $('ringFill').style.strokeDasharray = C;
-    $('ringFill').style.strokeDashoffset = C * (1 - pct / 100);
-    if (pct >= 80) $('ringFill').style.stroke = 'var(--success)';
-    else if (pct >= 40) $('ringFill').style.stroke = 'var(--accent)';
-    else $('ringFill').style.stroke = 'var(--warning)';
+    const Circ = 2*Math.PI*46;
+    $('ringFill').style.strokeDasharray = Circ;
+    $('ringFill').style.strokeDashoffset = Circ*(1-pct/100);
+    $('ringFill').style.stroke = pct>=80?'var(--success)':pct>=40?'var(--accent)':'var(--warning)';
   }
 
   function updateStreak(d) {
-    let streak = 0;
-    const dt = new Date();
-    for (let i = 0; i < 365; i++) {
-      const key = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
-      const allDone = [...d.am, ...d.pm].every(item => item.done && item.done[key]);
-      if (i === 0 && !allDone) { dt.setDate(dt.getDate() - 1); continue; }
+    let streak = 0; const dt = new Date();
+    const all = [...d.routine.am, ...d.routine.pm];
+    for (let i=0;i<365;i++) {
+      const k = dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+      const allDone = all.length>0 && all.every(it => it.done && it.done[k]);
+      if (i===0 && !allDone) { dt.setDate(dt.getDate()-1); continue; }
       if (!allDone) break;
-      streak++;
-      dt.setDate(dt.getDate() - 1);
+      streak++; dt.setDate(dt.getDate()-1);
     }
     $('streakNum').textContent = String(streak);
   }
 
-  // ---- Render all ----
-  function renderAll() {
+  function renderHair(d) {
+    const washes = d.hair.washes || [];
+    const now = new Date();
+    const tm = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    $('hairTotal').textContent = String(washes.filter(w=>w.startsWith(tm)).length);
+    if (washes.length) { const last=new Date(washes[washes.length-1]+'T12:00:00'); const days=Math.round((now-last)/86400000); $('hairLast').textContent = days===0?'Bugün':days+'g'; }
+    else $('hairLast').textContent='—';
+    if (washes.length>=2) { let g=[]; for(let i=1;i<washes.length;i++){g.push(Math.round((new Date(washes[i]+'T12:00:00')-new Date(washes[i-1]+'T12:00:00'))/86400000));} $('hairFreq').textContent=Math.round(g.reduce((a,b)=>a+b,0)/g.length)+'g'; }
+    else $('hairFreq').textContent='—';
+    const washedToday = washes.includes(today());
+    $('hairWashBtn').textContent = washedToday?'✓ Bugün yıkandı':'🚿 Bugün yıkadım';
+    $('hairWashBtn').style.opacity = washedToday?'0.5':'1';
+    $('hairRec').textContent = d.profile.hairRec || '';
+  }
+
+  function renderProducts(d) {
+    const el = $('productList'); el.innerHTML='';
+    const icons = { yüz:'🧴', saç:'💇', vücut:'🧼', genel:'📦' };
+    (d.products||[]).forEach((p,i) => {
+      const icon = icons[(p.category||'genel').toLowerCase()] || '📦';
+      const row = document.createElement('div'); row.className='product';
+      row.innerHTML = `<div class="product-cat">${icon}</div><div class="product-info"><div class="product-name">${esc(p.name)}</div><div class="product-meta">${esc(p.category||'Genel')}</div></div><button class="product-low ${p.low?'is-low':''}" data-idx="${i}">↓ Azalıyor</button><button class="product-del" data-idx="${i}">×</button>`;
+      el.appendChild(row);
+    });
+  }
+
+  function renderDashboard() {
     const d = load();
-    const amR = renderRoutine($('amList'), $('amCount'), d.am, 'am');
-    const pmR = renderRoutine($('pmList'), $('pmCount'), d.pm, 'pm');
-    updateRing(amR, pmR);
+    if (!d || !d.profile || !d.routine) { showAssessment(); return; }
+    $('assessView').classList.add('hidden');
+    $('dashView').classList.remove('hidden');
+
+    $('typeBadge').textContent = d.profile.skinType;
+    const letters = d.profile.skinType.split('');
+    $('typeTraits').innerHTML = letters.map(l => `<span class="trait">${esc(AXIS_NAMES[l]||l)}</span>`).join('');
+    $('typeDesc').textContent = typeDescription(d.profile.skinType);
+    $('typeName').textContent = 'Baumann tipi';
+
+    const am = renderRoutineList($('amList'), $('amCount'), d.routine.am);
+    const pm = renderRoutineList($('pmList'), $('pmCount'), d.routine.pm);
+    updateRing(am, pm);
     updateStreak(d);
+    $('tipsList').innerHTML = (d.routine.tips||[]).map(t => `<div class="tip"><span class="tip-icon">${t.icon}</span><span>${esc(t.text)}</span></div>`).join('');
     renderHair(d);
     renderProducts(d);
   }
 
-  // ---- Bind events ----
-  bindRoutine($('amList'), $('amInput'), $('amAdd'),
-    d => d.am, (d, items) => { d.am = items; });
-  bindRoutine($('pmList'), $('pmInput'), $('pmAdd'),
-    d => d.pm, (d, items) => { d.pm = items; });
-  bindRoutine($('hairItems'), $('hairInput'), $('hairAdd'),
-    d => d.hair.items, (d, items) => { d.hair.items = items; });
+  function typeDescription(type) {
+    const [o,s,p,a] = type.split('');
+    const parts = [];
+    parts.push(o==='O'?'Yağlı':'Kuru');
+    parts.push(s==='S'?'hassas':'dayanıklı');
+    parts.push(p==='P'?'lekeye yatkın':'leke yapmayan');
+    parts.push(a==='W'?'yaşlanma belirtileri olan':'genç/sıkı');
+    return 'Cildin ' + parts.join(', ') + ' yapıda. Rutinin buna göre kanıta dayalı içeriklerle oluşturuldu.';
+  }
+
+  // ---------- Views ----------
+  function showAssessment() {
+    $('dashView').classList.add('hidden');
+    $('assessView').classList.remove('hidden');
+    renderAssessment();
+    maybeShowConcerns();
+  }
+
+  function finishAssessment() {
+    const type = computeType();
+    const routine = generateRoutine(type, selConcerns, selScalp, selHair);
+    const existing = load() || {};
+    const d = {
+      profile: { skinType:type, skinConcerns:selConcerns.slice(), scalp:selScalp, hairConcerns:selHair.slice(),
+                 hairRec: hairRecommendation(selScalp, selHair), createdAt: new Date().toISOString() },
+      routine: { am: routine.am, pm: routine.pm, tips: routine.tips },
+      hair: existing.hair || { washes:[] },
+      products: existing.products || [],
+    };
+    save(d);
+    renderDashboard();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  // ---------- Event binding ----------
+  function bindRoutineEdits(listEl, getArr, setArr, inputEl, addBtn) {
+    listEl.addEventListener('click', e => {
+      const chk = e.target.closest('.r-check'), del = e.target.closest('.r-del');
+      const d = load(); if (!d) return;
+      if (chk) { const i=Number(chk.dataset.idx); const a=getArr(d); if(!a[i].done)a[i].done={}; a[i].done[today()]=!a[i].done[today()]; setArr(d,a); save(d); renderDashboard(); }
+      if (del) { const i=Number(del.dataset.idx); const a=getArr(d); a.splice(i,1); setArr(d,a); save(d); renderDashboard(); }
+    });
+    addBtn.addEventListener('click', () => {
+      const name = inputEl.value.trim(); if(!name) return;
+      const d = load(); if(!d) return; const a=getArr(d);
+      a.push({ id:uid(), name, note:'', freq:'', done:{} }); setArr(d,a); save(d); renderDashboard(); inputEl.value='';
+    });
+    inputEl.addEventListener('keydown', e => { if(e.key==='Enter') addBtn.click(); });
+  }
+
+  bindRoutineEdits($('amList'), d=>d.routine.am, (d,a)=>d.routine.am=a, $('amInput'), $('amAdd'));
+  bindRoutineEdits($('pmList'), d=>d.routine.pm, (d,a)=>d.routine.pm=a, $('pmInput'), $('pmAdd'));
+
+  $('finishBtn').addEventListener('click', finishAssessment);
+  $('retakeBtn').addEventListener('click', () => { answers={}; selConcerns=[]; selScalp='Normal'; selHair=[]; showAssessment(); window.scrollTo({top:0,behavior:'smooth'}); });
 
   $('hairWashBtn').addEventListener('click', () => {
-    const d = load();
-    const t = today();
-    if (!d.hair.washes.includes(t)) {
-      d.hair.washes.push(t);
-      d.hair.washes.sort();
-      save(d); renderAll();
-    }
+    const d = load(); if(!d) return; const t=today();
+    if(!d.hair.washes.includes(t)){ d.hair.washes.push(t); d.hair.washes.sort(); save(d); renderDashboard(); }
   });
 
   $('productList').addEventListener('click', e => {
-    const lowBtn = e.target.closest('.product-low');
-    const delBtn = e.target.closest('.product-del');
-    if (lowBtn) {
-      const d = load(); const idx = Number(lowBtn.dataset.idx);
-      d.products[idx].low = !d.products[idx].low;
-      save(d); renderAll();
-    }
-    if (delBtn) {
-      const d = load(); const idx = Number(delBtn.dataset.idx);
-      d.products.splice(idx, 1);
-      save(d); renderAll();
-    }
+    const low=e.target.closest('.product-low'), del=e.target.closest('.product-del');
+    const d=load(); if(!d) return;
+    if(low){ const i=Number(low.dataset.idx); d.products[i].low=!d.products[i].low; save(d); renderDashboard(); }
+    if(del){ const i=Number(del.dataset.idx); d.products.splice(i,1); save(d); renderDashboard(); }
   });
-
   $('productAdd').addEventListener('click', () => {
-    const name = $('productInput').value.trim();
-    if (!name) return;
-    const lower = name.toLowerCase();
-    let category = 'Genel';
-    if (/saç|şampuan|conditioner|yağ|mask/i.test(lower)) category = 'Saç';
-    else if (/yüz|serum|krem|retinol|spf|güneş|tonik|temizl/i.test(lower)) category = 'Yüz';
-    else if (/vücut|duş|peeling|el /i.test(lower)) category = 'Vücut';
-    const d = load();
-    d.products.push({ id: uid(), name, category, low: false });
-    save(d); renderAll();
-    $('productInput').value = '';
+    const name=$('productInput').value.trim(); if(!name) return;
+    const l=name.toLowerCase(); let cat='Genel';
+    if(/saç|şampuan|yağ|maske|conditioner/i.test(l)) cat='Saç';
+    else if(/yüz|serum|krem|retinol|spf|güneş|tonik|temizl|asit|niasinamid/i.test(l)) cat='Yüz';
+    else if(/vücut|duş|peeling/i.test(l)) cat='Vücut';
+    const d=load(); if(!d) return; d.products.push({id:uid(),name,category:cat,low:false}); save(d); renderDashboard(); $('productInput').value='';
   });
-  $('productInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('productAdd').click(); });
+  $('productInput').addEventListener('keydown', e => { if(e.key==='Enter') $('productAdd').click(); });
 
-  renderAll();
+  // ---------- Init ----------
+  function init() {
+    const d = load();
+    if (d && d.profile && d.routine) renderDashboard();
+    else showAssessment();
+  }
+  init();
 
-  // Cloud sync
   if (window.initCloudSync) {
-    window.initCloudSync({
-      appKey: 'care',
-      syncedKeys: [KEY],
-      onApplied: renderAll,
-    });
+    window.initCloudSync({ appKey:'care', syncedKeys:[KEY], onApplied:init });
   }
 })();
 </script>
