@@ -509,205 +509,240 @@ main {
 
 <main>
 
-  <!-- ===== WHOOP card (full) ===== -->
+  <!-- ===== Apple Watch Health Panel ===== -->
   <style>
-    .whoop-section { margin-bottom: 32px; }
-    .whoop-card {
-      padding: 22px 22px 18px;
+    /* ===== Apple Watch — minimalist health panel ===== */
+    .aw-section { margin-bottom: 32px; }
+    .aw-card {
+      padding: 24px;
       background: rgba(255,255,255,0.025);
       border-radius: 22px;
-      box-shadow: 0 1px 0 0 rgba(255,255,255,0.06) inset, 0 12px 40px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.25);
+      box-shadow: 0 1px 0 0 rgba(255,255,255,0.06) inset, 0 12px 40px rgba(0,0,0,0.45);
     }
-    /* Disconnected */
-    .wh-brand { display:inline-flex; align-items:center; gap:8px; }
-    .wh-brand-mark { width:22px; height:22px; border-radius:50%; background:#FFF; color:#0A0A0B; font-weight:900; font-size:12px; display:inline-flex; align-items:center; justify-content:center; letter-spacing:-0.04em; box-shadow:0 0 12px rgba(255,255,255,0.20); }
-    .wh-brand-text { font-weight:800; font-size:13px; letter-spacing:0.18em; color:var(--text-primary); }
-    .wh-disc { display:flex; flex-direction:column; align-items:center; text-align:center; padding:18px 8px 8px; gap:6px; }
-    .wh-disc .wh-brand { margin-bottom:14px; }
-    .wh-disc-title { font-size:22px; font-weight:700; color:var(--text-primary); letter-spacing:-0.02em; margin-top:2px; }
-    .wh-disc-sub { font-size:13px; color:var(--text-tertiary); max-width:280px; line-height:1.5; margin-bottom:18px; }
-    .wh-connect { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px; border:1px solid rgba(255,255,255,0.85); background:linear-gradient(180deg, #FFF, #E8E5DD); color:#0A0A0B; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 6px 20px rgba(0,0,0,0.45); transition:transform 0.12s; }
-    .wh-connect:hover { transform:translateY(-1px); }
+
     /* Header */
-    .wh-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
-    .wh-live { display:inline-flex; align-items:center; gap:5px; font-size:9.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#6BE3A4; margin-left:4px; padding:3px 8px; border-radius:999px; background:rgba(107,227,164,0.10); border:1px solid rgba(107,227,164,0.30); }
-    .wh-live-dot { width:6px; height:6px; border-radius:50%; background:#6BE3A4; box-shadow:0 0 8px rgba(107,227,164,0.65); animation:wh-pulse 1.6s ease-in-out infinite; }
-    @keyframes wh-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
-    .wh-head-right { display:flex; align-items:center; gap:10px; }
-    .wh-updated { font-size:11px; color:var(--text-tertiary); font-family:var(--font-mono); }
-    .wh-refresh { width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 0.4s, background 0.18s, color 0.18s; }
-    .wh-refresh:hover { background:rgba(255,255,255,0.10); color:var(--text-primary); }
-    .wh-refresh.spin { transform:rotate(360deg); }
-    /* Ring */
-    .wh-ring-wrap { position:relative; width:240px; max-width:78%; margin:0 auto 24px; aspect-ratio:1; }
-    .wh-ring { width:100%; height:100%; transform:rotate(-90deg); filter:drop-shadow(0 0 24px rgba(255,255,255,0.05)); }
-    .wh-ring-track { fill:none; stroke:rgba(255,255,255,0.06); stroke-width:12; }
-    .wh-ring-fill { fill:none; stroke:#FFF; stroke-width:12; stroke-linecap:round; stroke-dasharray:603.19; stroke-dashoffset:603.19; transition:stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1), stroke 0.4s; }
-    .wh-ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
-    .wh-ring-num { font-size:60px; font-weight:700; letter-spacing:-0.04em; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; }
-    .wh-ring-unit { font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--text-tertiary); margin-top:10px; }
-    .wh-ring-label { font-size:12.5px; font-weight:600; margin-top:6px; letter-spacing:-0.005em; }
-    /* Stages */
-    .wh-stages { margin-bottom:22px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.05); }
-    .wh-stages-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
-    .wh-stages-eye { font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-tertiary); }
-    .wh-stages-meta { font-size:11px; color:var(--text-tertiary); font-family:var(--font-mono); }
-    .wh-stages-bar { display:flex; height:10px; background:rgba(255,255,255,0.04); border-radius:999px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(255,255,255,0.04); }
-    .wh-stage { height:100%; transition:width 0.7s cubic-bezier(0.22,1,0.36,1); }
-    .wh-stage-rem   { background:#FFF; }
-    .wh-stage-deep  { background:#B8B6B0; }
-    .wh-stage-light { background:#76746E; }
-    .wh-stage-awake { background:#38362F; }
-    .wh-stages-legend { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-    .wh-leg { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-secondary); font-weight:500; }
-    .wh-leg-dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
-    .wh-leg-dot.d-rem{background:#FFF} .wh-leg-dot.d-deep{background:#B8B6B0} .wh-leg-dot.d-light{background:#76746E} .wh-leg-dot.d-awake{background:#38362F; border:1px solid rgba(255,255,255,0.10);}
-    .wh-leg-num { margin-left:auto; color:var(--text-primary); font-weight:700; font-family:var(--font-mono); font-size:11px; }
-    @media (max-width:480px) { .wh-stages-legend { grid-template-columns:repeat(2,1fr); } }
-    /* Stats */
-    .wh-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.05); }
-    .wh-stat { position:relative; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:12px 10px; text-align:center; }
-    .wh-stat-label { font-size:10px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.14em; font-weight:700; margin-bottom:8px; }
-    .wh-stat-val { font-size:22px; font-weight:700; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-0.03em; }
-    .wh-stat-sub { font-size:10px; color:var(--text-tertiary); margin-top:5px; font-family:var(--font-mono); }
-    @media (max-width:480px) { .wh-stats { grid-template-columns:repeat(2,1fr); } .wh-stat-val { font-size:20px; } }
-    /* Biomarkers */
-    .wh-bio { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
-    .wh-bio-item { position:relative; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:11px 12px; text-align:center; }
-    .wh-bio-label { display:block; font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:4px; }
-    .wh-bio-val { display:block; font-size:14px; font-weight:700; color:var(--text-primary); font-variant-numeric:tabular-nums; }
-    @media (max-width:380px) { .wh-bio { grid-template-columns:1fr; } }
-    /* Zone dot */
-    .wh-zone { position:absolute; top:9px; right:9px; width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.12); }
-    .wh-zone.z-good { background:#6BE3A4; box-shadow:0 0 7px rgba(107,227,164,0.55); }
-    .wh-zone.z-norm { background:rgba(255,255,255,0.30); }
-    .wh-zone.z-warn { background:#F2C063; box-shadow:0 0 7px rgba(242,192,99,0.55); }
-    .wh-zone.z-bad  { background:#FF8A8A; box-shadow:0 0 7px rgba(255,138,138,0.55); }
-    /* Legend */
-    .wh-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:14px; padding:10px 12px; background:rgba(255,255,255,0.02); border-radius:999px; border:1px solid rgba(255,255,255,0.04); }
-    .wh-leg-item { display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:600; color:var(--text-tertiary); }
-    .wh-leg-item .wh-zone { position:static; display:inline-block; }
-    /* Today's Call */
-    .wh-verdict { margin-top:18px; padding:16px 18px; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.04); border-left:2px solid rgba(255,255,255,0.40); border-radius:0 12px 12px 0; }
-    .wh-verdict-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-    .wh-verdict-eye { font-size:10px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.18em; font-weight:700; }
-    .wh-verdict-badge { font-size:9.5px; font-weight:800; padding:3px 9px; border-radius:999px; letter-spacing:0.14em; text-transform:uppercase; border:1px solid; }
-    .wh-verdict-badge.green  { color:#6BE3A4; border-color:rgba(107,227,164,0.50); background:rgba(107,227,164,0.10); }
-    .wh-verdict-badge.yellow { color:#F2C063; border-color:rgba(242,192,99,0.50); background:rgba(242,192,99,0.10); }
-    .wh-verdict-badge.red    { color:#FF8A8A; border-color:rgba(255,138,138,0.50); background:rgba(255,138,138,0.10); }
-    .wh-verdict-headline { font-size:15px; font-weight:600; color:var(--text-primary); line-height:1.4; margin-bottom:12px; }
-    .wh-verdict-reasons { font-size:12.5px; color:var(--text-secondary); line-height:1.65; }
-    /* Disconnect */
-    .wh-disconnect-link { display:block; margin:16px auto 0; padding:6px 14px; background:transparent; border:none; color:var(--text-tertiary); font-family:inherit; font-size:11px; text-align:center; cursor:pointer; letter-spacing:0.04em; }
-    .wh-disconnect-link:hover { color:var(--text-secondary); text-decoration:underline; }
-    .wh-err { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.28); color:#FF8A8A; padding:10px 12px; border-radius:10px; font-size:11.5px; font-family:var(--font-mono); margin-bottom:14px; }
+    .aw-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .aw-brand { display:inline-flex; align-items:center; gap:8px; }
+    .aw-brand-icon { font-size:20px; filter:grayscale(20%); }
+    .aw-brand-text { font-weight:800; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-primary); }
+    .aw-synced { display:inline-flex; align-items:center; gap:5px; font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#6BE3A4; padding:3px 8px; border-radius:999px; background:rgba(107,227,164,0.10); border:1px solid rgba(107,227,164,0.25); }
+    .aw-synced-dot { width:5px; height:5px; border-radius:50%; background:#6BE3A4; box-shadow:0 0 6px rgba(107,227,164,0.6); animation:aw-pulse 1.8s ease-in-out infinite; }
+    @keyframes aw-pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .aw-head-right { display:flex; align-items:center; gap:8px; }
+    .aw-updated { font-size:10px; color:var(--text-quaternary); font-family:var(--font-mono); }
+    .aw-refresh { width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:var(--text-tertiary); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.3s; }
+    .aw-refresh:hover { background:rgba(255,255,255,0.08); color:var(--text-primary); }
+    .aw-refresh.spin { transform:rotate(360deg); }
+    .aw-err { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.25); color:#FF8A8A; padding:10px 12px; border-radius:10px; font-size:11px; font-family:var(--font-mono); margin-bottom:14px; }
+
+    /* Disconnected */
+    .aw-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 16px; gap:8px; }
+    .aw-empty-icon { font-size:40px; margin-bottom:8px; opacity:0.6; }
+    .aw-empty-title { font-size:20px; font-weight:700; color:var(--text-primary); letter-spacing:-0.02em; }
+    .aw-empty-sub { font-size:12.5px; color:var(--text-tertiary); max-width:260px; line-height:1.55; }
+
+    /* Readiness ring — centered hero */
+    .aw-ring-wrap { position:relative; width:200px; max-width:60%; margin:0 auto 8px; aspect-ratio:1; }
+    .aw-ring { width:100%; height:100%; transform:rotate(-90deg); }
+    .aw-ring-track { fill:none; stroke:rgba(255,255,255,0.05); stroke-width:10; }
+    .aw-ring-fill { fill:none; stroke:#FFF; stroke-width:10; stroke-linecap:round; stroke-dasharray:603.19; stroke-dashoffset:603.19; transition:stroke-dashoffset 1s cubic-bezier(0.22,1,0.36,1), stroke 0.5s; }
+    .aw-ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .aw-ring-num { font-size:52px; font-weight:700; letter-spacing:-0.04em; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; }
+    .aw-ring-unit { font-size:9px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--text-tertiary); margin-top:8px; }
+    .aw-ring-label { font-size:12px; font-weight:600; margin-top:4px; color:var(--text-secondary); }
+
+    /* Verdict */
+    .aw-verdict { margin:16px 0 20px; padding:14px 16px; border-radius:14px; border-left:3px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.02); }
+    .aw-verdict-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    .aw-verdict-eye { font-size:9px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-tertiary); }
+    .aw-verdict-badge { font-size:9px; font-weight:800; padding:2px 8px; border-radius:999px; letter-spacing:0.12em; text-transform:uppercase; border:1px solid; }
+    .aw-verdict-badge.green  { color:#6BE3A4; border-color:rgba(107,227,164,0.45); background:rgba(107,227,164,0.08); }
+    .aw-verdict-badge.yellow { color:#F2C063; border-color:rgba(242,192,99,0.45); background:rgba(242,192,99,0.08); }
+    .aw-verdict-badge.red    { color:#FF8A8A; border-color:rgba(255,138,138,0.45); background:rgba(255,138,138,0.08); }
+    .aw-verdict-msg { font-size:13.5px; font-weight:600; color:var(--text-primary); line-height:1.45; }
+    .aw-verdict-reasons { font-size:11.5px; color:var(--text-secondary); line-height:1.7; margin-top:8px; }
+
+    /* Sleep bar */
+    .aw-sleep { margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .aw-sleep-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+    .aw-sleep-title { font-size:9px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-tertiary); }
+    .aw-sleep-meta { font-size:11px; color:var(--text-tertiary); font-family:var(--font-mono); }
+    .aw-sleep-bar { display:flex; height:8px; background:rgba(255,255,255,0.03); border-radius:999px; overflow:hidden; margin-bottom:10px; }
+    .aw-sleep-bar > div { height:100%; transition:width 0.8s cubic-bezier(0.22,1,0.36,1); }
+    .aw-sleep-rem   { background:rgba(125,211,252,0.85); }
+    .aw-sleep-deep  { background:rgba(168,162,255,0.7); }
+    .aw-sleep-core  { background:rgba(255,255,255,0.25); }
+    .aw-sleep-awake { background:rgba(255,255,255,0.08); }
+    .aw-sleep-legend { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .aw-sleep-leg { display:flex; align-items:center; gap:5px; font-size:10px; color:var(--text-secondary); }
+    .aw-sleep-dot { width:7px; height:7px; border-radius:2px; flex-shrink:0; }
+    .aw-sleep-val { margin-left:auto; font-weight:700; font-family:var(--font-mono); font-size:10px; color:var(--text-primary); }
+    @media (max-width:420px) { .aw-sleep-legend { grid-template-columns:repeat(2,1fr); } }
+
+    /* Metric grid */
+    .aw-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+    .aw-metric { position:relative; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.04); border-radius:14px; padding:14px 10px 10px; text-align:center; overflow:hidden; }
+    .aw-metric-label { font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:6px; }
+    .aw-metric-val { font-size:22px; font-weight:700; color:var(--text-primary); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-0.03em; }
+    .aw-metric-sub { font-size:9.5px; color:var(--text-quaternary); margin-top:4px; font-family:var(--font-mono); }
+    .aw-metric-spark { display:block; margin:6px auto 0; }
+    .aw-zone { position:absolute; top:8px; right:8px; width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.10); }
+    .aw-zone.z-good { background:#6BE3A4; box-shadow:0 0 6px rgba(107,227,164,0.5); }
+    .aw-zone.z-norm { background:rgba(255,255,255,0.25); }
+    .aw-zone.z-warn { background:#F2C063; box-shadow:0 0 6px rgba(242,192,99,0.5); }
+    .aw-zone.z-bad  { background:#FF8A8A; box-shadow:0 0 6px rgba(255,138,138,0.5); }
+    @media (max-width:480px) { .aw-grid { grid-template-columns:repeat(2,1fr); } .aw-metric-val { font-size:20px; } }
+
+    /* Bio row (SpO2, resp, wrist temp) */
+    .aw-bio { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+    .aw-bio-item { position:relative; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:10px; text-align:center; }
+    .aw-bio-label { display:block; font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:3px; }
+    .aw-bio-val { display:block; font-size:14px; font-weight:700; color:var(--text-primary); font-variant-numeric:tabular-nums; }
+    @media (max-width:380px) { .aw-bio { grid-template-columns:1fr 1fr; } }
+
+    /* Activity row */
+    .aw-activity { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+    .aw-act { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:10px 6px; text-align:center; }
+    .aw-act-label { font-size:9px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-tertiary); }
+    .aw-act-val { font-size:16px; font-weight:700; color:var(--text-primary); margin-top:2px; font-variant-numeric:tabular-nums; }
+    .aw-act-sub { font-size:9px; color:var(--text-quaternary); font-family:var(--font-mono); }
+    @media (max-width:420px) { .aw-activity { grid-template-columns:repeat(2,1fr); } }
+
+    /* Workouts */
+    .aw-workouts { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
+    .aw-wk { display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.04); border-radius:10px; padding:10px 14px; }
+    .aw-wk-type { font-size:13px; font-weight:700; color:var(--text-primary); }
+    .aw-wk-meta { font-size:11px; color:var(--text-tertiary); font-family:var(--font-mono); }
+
+    /* Body */
+    .aw-body { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .aw-body-item { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:10px; text-align:center; }
+    .aw-body-label { font-size:9px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-tertiary); }
+    .aw-body-val { font-size:15px; font-weight:700; color:var(--text-primary); margin-top:2px; }
   </style>
-  <div class="whoop-section">
-    <style>
-      .wh-extras { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
-      .wh-ex { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:10px 8px; text-align:center; }
-      .wh-ex-label { font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-tertiary); }
-      .wh-ex-val { font-size:17px; font-weight:600; margin-top:3px; }
-      .wh-ex-sub { font-size:10px; color:var(--text-tertiary); margin-top:1px; }
-      .wh-workouts { margin-top:14px; display:flex; flex-direction:column; gap:6px; }
-      .wh-wk { display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:8px 12px; font-size:12px; }
-      .wh-wk-type { font-weight:600; }
-      .wh-wk-meta { color:var(--text-tertiary); font-family:var(--font-mono); font-size:11px; }
-      @media (max-width:480px){ .wh-extras { grid-template-columns:repeat(3,1fr);} }
-    </style>
+
+  <div class="aw-section">
     <div class="section-title">Apple Watch</div>
-    <div class="whoop-card">
-      <div id="whDisc" class="wh-disc">
-        <div class="wh-brand"><span class="wh-brand-mark">⌚</span><span class="wh-brand-text">APPLE WATCH</span></div>
-        <div class="wh-disc-title">No data yet</div>
-        <div class="wh-disc-sub">Install the Perform Health app on your iPhone and tap “Sync now”. Your readiness, sleep, and training load will appear here.</div>
+    <div class="aw-card">
+      <!-- Empty state -->
+      <div id="awEmpty" class="aw-empty">
+        <div class="aw-empty-icon">⌚</div>
+        <div class="aw-empty-title">Veri yok</div>
+        <div class="aw-empty-sub">iPhone'a Perform Health uygulamasını kurup "Sync now" dediğinde veriler burada görünecek.</div>
       </div>
-      <div id="whConn" style="display:none">
-        <div class="wh-head">
-          <div class="wh-brand"><span class="wh-brand-mark">⌚</span><span class="wh-brand-text">APPLE WATCH</span><span class="wh-live"><span class="wh-live-dot"></span>synced</span></div>
-          <div class="wh-head-right">
-            <span id="whUpdated" class="wh-updated">—</span>
-            <button id="whRefresh" class="wh-refresh" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 10"/></svg></button>
+
+      <!-- Connected state -->
+      <div id="awMain" style="display:none">
+        <div class="aw-head">
+          <div class="aw-brand">
+            <span class="aw-brand-icon">⌚</span>
+            <span class="aw-brand-text">Apple Watch</span>
+            <span class="aw-synced"><span class="aw-synced-dot"></span>senkron</span>
+          </div>
+          <div class="aw-head-right">
+            <span id="awUpdated" class="aw-updated"></span>
+            <button id="awRefresh" class="aw-refresh" type="button" aria-label="Yenile"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 10"/></svg></button>
           </div>
         </div>
-        <div id="whErr" class="wh-err" style="display:none"></div>
-        <div class="wh-ring-wrap">
-          <svg class="wh-ring" viewBox="0 0 220 220" aria-hidden="true">
-            <circle class="wh-ring-track" cx="110" cy="110" r="96"/>
-            <circle class="wh-ring-fill" cx="110" cy="110" r="96" id="whRingFill"/>
+        <div id="awErr" class="aw-err" style="display:none"></div>
+
+        <!-- Readiness ring -->
+        <div class="aw-ring-wrap">
+          <svg class="aw-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="aw-ring-track" cx="110" cy="110" r="96"/>
+            <circle class="aw-ring-fill" cx="110" cy="110" r="96" id="awRingFill"/>
           </svg>
-          <div class="wh-ring-center">
-            <div id="whRecNum" class="wh-ring-num">—</div>
-            <div class="wh-ring-unit">readiness</div>
-            <div id="whRecLabel" class="wh-ring-label">—</div>
+          <div class="aw-ring-center">
+            <div id="awReadyNum" class="aw-ring-num">—</div>
+            <div class="aw-ring-unit">hazırlık</div>
+            <div id="awReadyLabel" class="aw-ring-label"></div>
           </div>
         </div>
-        <div id="whStages" class="wh-stages" style="display:none">
-          <div class="wh-stages-head"><span class="wh-stages-eye">Sleep stages</span><span class="wh-stages-meta" id="whStagesMeta">—</span></div>
-          <div class="wh-stages-bar">
-            <div class="wh-stage wh-stage-rem"   id="whBarRem"   style="width:0%"></div>
-            <div class="wh-stage wh-stage-deep"  id="whBarDeep"  style="width:0%"></div>
-            <div class="wh-stage wh-stage-light" id="whBarLight" style="width:0%"></div>
-            <div class="wh-stage wh-stage-awake" id="whBarAwake" style="width:0%"></div>
+
+        <!-- Verdict -->
+        <div id="awVerdict" class="aw-verdict" style="display:none">
+          <div class="aw-verdict-head">
+            <span class="aw-verdict-eye">Bugünün Kararı</span>
+            <span id="awVerdictBadge" class="aw-verdict-badge"></span>
           </div>
-          <div class="wh-stages-legend">
-            <div class="wh-leg"><span class="wh-leg-dot d-rem"></span>REM<span class="wh-leg-num" id="whRem">—</span></div>
-            <div class="wh-leg"><span class="wh-leg-dot d-deep"></span>Deep<span class="wh-leg-num" id="whDeep">—</span></div>
-            <div class="wh-leg"><span class="wh-leg-dot d-light"></span>Core<span class="wh-leg-num" id="whLight">—</span></div>
-            <div class="wh-leg"><span class="wh-leg-dot d-awake"></span>Awake<span class="wh-leg-num" id="whAwake">—</span></div>
+          <div id="awVerdictMsg" class="aw-verdict-msg"></div>
+          <div id="awVerdictReasons" class="aw-verdict-reasons"></div>
+        </div>
+
+        <!-- Sleep -->
+        <div id="awSleep" class="aw-sleep" style="display:none">
+          <div class="aw-sleep-head">
+            <span class="aw-sleep-title">Uyku Evreleri</span>
+            <span id="awSleepMeta" class="aw-sleep-meta"></span>
+          </div>
+          <div class="aw-sleep-bar">
+            <div class="aw-sleep-rem"   id="awBarRem"   style="width:0%"></div>
+            <div class="aw-sleep-deep"  id="awBarDeep"  style="width:0%"></div>
+            <div class="aw-sleep-core"  id="awBarCore"  style="width:0%"></div>
+            <div class="aw-sleep-awake" id="awBarAwake" style="width:0%"></div>
+          </div>
+          <div class="aw-sleep-legend">
+            <div class="aw-sleep-leg"><span class="aw-sleep-dot" style="background:rgba(125,211,252,0.85)"></span>REM<span class="aw-sleep-val" id="awSleepRem"></span></div>
+            <div class="aw-sleep-leg"><span class="aw-sleep-dot" style="background:rgba(168,162,255,0.7)"></span>Derin<span class="aw-sleep-val" id="awSleepDeep"></span></div>
+            <div class="aw-sleep-leg"><span class="aw-sleep-dot" style="background:rgba(255,255,255,0.25)"></span>Hafif<span class="aw-sleep-val" id="awSleepCore"></span></div>
+            <div class="aw-sleep-leg"><span class="aw-sleep-dot" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)"></span>Uyanık<span class="aw-sleep-val" id="awSleepAwake"></span></div>
           </div>
         </div>
-        <div class="wh-stats">
-          <div class="wh-stat"><span class="wh-zone" id="whZoneSleep"></span><div class="wh-stat-label">Sleep</div><div class="wh-stat-val" id="whSleep">—</div><div class="wh-stat-sub" id="whSleepSub">—</div></div>
-          <div class="wh-stat"><span class="wh-zone" id="whZoneStrain"></span><div class="wh-stat-label">Load</div><div class="wh-stat-val" id="whStrain">—</div><div class="wh-stat-sub" id="whStrainSub">today</div></div>
-          <div class="wh-stat"><span class="wh-zone" id="whZoneHrv"></span><div class="wh-stat-label">HRV</div><div class="wh-stat-val" id="whHrv">—</div><div class="wh-stat-sub">ms</div></div>
-          <div class="wh-stat"><span class="wh-zone" id="whZoneRhr"></span><div class="wh-stat-label">RHR</div><div class="wh-stat-val" id="whRhr">—</div><div class="wh-stat-sub">bpm</div></div>
+
+        <!-- Core metrics (HRV, RHR, Sleep score, Load) with sparklines -->
+        <div class="aw-grid" id="awGrid">
+          <div class="aw-metric"><span class="aw-zone" id="awZoneSleep"></span><div class="aw-metric-label">Uyku</div><div class="aw-metric-val" id="awSleepScore">—</div><div class="aw-metric-sub" id="awSleepSub"></div><svg class="aw-metric-spark" id="awSparkSleep" width="60" height="20" style="display:none"></svg></div>
+          <div class="aw-metric"><span class="aw-zone" id="awZoneLoad"></span><div class="aw-metric-label">Yük</div><div class="aw-metric-val" id="awLoad">—</div><div class="aw-metric-sub" id="awLoadSub">bugün</div><svg class="aw-metric-spark" id="awSparkLoad" width="60" height="20" style="display:none"></svg></div>
+          <div class="aw-metric"><span class="aw-zone" id="awZoneHrv"></span><div class="aw-metric-label">HRV</div><div class="aw-metric-val" id="awHrv">—</div><div class="aw-metric-sub">ms</div><svg class="aw-metric-spark" id="awSparkHrv" width="60" height="20" style="display:none"></svg></div>
+          <div class="aw-metric"><span class="aw-zone" id="awZoneRhr"></span><div class="aw-metric-label">DNH</div><div class="aw-metric-val" id="awRhr">—</div><div class="aw-metric-sub">bpm</div><svg class="aw-metric-spark" id="awSparkRhr" width="60" height="20" style="display:none"></svg></div>
         </div>
-        <div id="whBio" class="wh-bio" style="display:none">
-          <div class="wh-bio-item"><span class="wh-zone" id="whZoneSkin"></span><span class="wh-bio-label">Wrist temp</span><span class="wh-bio-val" id="whSkin">—</span></div>
-          <div class="wh-bio-item"><span class="wh-zone" id="whZoneSpo2"></span><span class="wh-bio-label">Blood O₂</span><span class="wh-bio-val" id="whSpo2">—</span></div>
-          <div class="wh-bio-item"><span class="wh-zone" id="whZoneResp"></span><span class="wh-bio-label">Resp rate</span><span class="wh-bio-val" id="whResp">—</span></div>
+
+        <!-- Biomarkers -->
+        <div id="awBio" class="aw-bio" style="display:none">
+          <div class="aw-bio-item"><span class="aw-zone" id="awZoneTemp"></span><div class="aw-bio-label">Bilek Sıcaklığı</div><div class="aw-bio-val" id="awTemp">—</div></div>
+          <div class="aw-bio-item"><span class="aw-zone" id="awZoneSpo2"></span><div class="aw-bio-label">Kan Oksijeni</div><div class="aw-bio-val" id="awSpo2">—</div></div>
+          <div class="aw-bio-item"><span class="aw-zone" id="awZoneResp"></span><div class="aw-bio-label">Solunum</div><div class="aw-bio-val" id="awResp">—</div></div>
         </div>
-        <div id="whExtras" class="wh-extras" style="display:none">
-          <div class="wh-ex" id="exVo2" style="display:none"><div class="wh-ex-label">VO₂max</div><div class="wh-ex-val" id="whVo2">—</div><div class="wh-ex-sub">ml/kg·min</div></div>
-          <div class="wh-ex" id="exCardio" style="display:none"><div class="wh-ex-label">Cardio rec.</div><div class="wh-ex-val" id="whCardioRec">—</div><div class="wh-ex-sub">bpm ↓ 1min</div></div>
-          <div class="wh-ex" id="exSteps" style="display:none"><div class="wh-ex-label">Steps</div><div class="wh-ex-val" id="whSteps">—</div><div class="wh-ex-sub" id="whStepsSub">today</div></div>
-          <div class="wh-ex" id="exExercise" style="display:none"><div class="wh-ex-label">Exercise</div><div class="wh-ex-val" id="whExercise">—</div><div class="wh-ex-sub">min</div></div>
-          <div class="wh-ex" id="exStand" style="display:none"><div class="wh-ex-label">Stand</div><div class="wh-ex-val" id="whStand">—</div><div class="wh-ex-sub">hrs</div></div>
-          <div class="wh-ex" id="exActive" style="display:none"><div class="wh-ex-label">Active</div><div class="wh-ex-val" id="whActive">—</div><div class="wh-ex-sub">kcal</div></div>
-          <div class="wh-ex" id="exWeight" style="display:none"><div class="wh-ex-label">Weight</div><div class="wh-ex-val" id="whWeight">—</div><div class="wh-ex-sub">kg</div></div>
-          <div class="wh-ex" id="exFat" style="display:none"><div class="wh-ex-label">Body fat</div><div class="wh-ex-val" id="whBodyFat">—</div><div class="wh-ex-sub">%</div></div>
+
+        <!-- Cardio (VO2max + Cardio Recovery) -->
+        <div id="awCardio" class="aw-bio" style="display:none">
+          <div class="aw-bio-item" id="awVo2Wrap" style="display:none"><div class="aw-bio-label">VO₂max</div><div class="aw-bio-val" id="awVo2">—</div></div>
+          <div class="aw-bio-item" id="awCrWrap" style="display:none"><div class="aw-bio-label">Kardio Toparlanma</div><div class="aw-bio-val" id="awCr">—</div></div>
         </div>
-        <div id="whWorkouts" class="wh-workouts" style="display:none"></div>
-        <div class="wh-legend">
-          <span class="wh-leg-item"><span class="wh-zone z-good"></span>Good</span>
-          <span class="wh-leg-item"><span class="wh-zone z-norm"></span>Normal</span>
-          <span class="wh-leg-item"><span class="wh-zone z-warn"></span>Watch</span>
-          <span class="wh-leg-item"><span class="wh-zone z-bad"></span>High / Low</span>
+
+        <!-- Activity -->
+        <div id="awActivity" class="aw-activity" style="display:none">
+          <div class="aw-act" id="awStepsWrap"><div class="aw-act-label">Adım</div><div class="aw-act-val" id="awSteps">—</div><div class="aw-act-sub" id="awStepsSub"></div></div>
+          <div class="aw-act" id="awExWrap"><div class="aw-act-label">Egzersiz</div><div class="aw-act-val" id="awExercise">—</div><div class="aw-act-sub">dk</div></div>
+          <div class="aw-act" id="awStandWrap"><div class="aw-act-label">Ayakta</div><div class="aw-act-val" id="awStand">—</div><div class="aw-act-sub">saat</div></div>
+          <div class="aw-act" id="awCalWrap"><div class="aw-act-label">Aktif</div><div class="aw-act-val" id="awCal">—</div><div class="aw-act-sub">kcal</div></div>
         </div>
-        <div id="whVerdict" class="wh-verdict" style="display:none">
-          <div class="wh-verdict-head"><span class="wh-verdict-eye">Today's call</span><span id="whVerdictBadge" class="wh-verdict-badge"></span></div>
-          <div id="whVerdictHead" class="wh-verdict-headline"></div>
-          <div id="whVerdictReasons" class="wh-verdict-reasons"></div>
+
+        <!-- Workouts -->
+        <div id="awWorkouts" class="aw-workouts" style="display:none"></div>
+
+        <!-- Body -->
+        <div id="awBody" class="aw-body" style="display:none">
+          <div class="aw-body-item" id="awWeightWrap" style="display:none"><div class="aw-body-label">Kilo</div><div class="aw-body-val" id="awWeight">—</div></div>
+          <div class="aw-body-item" id="awFatWrap" style="display:none"><div class="aw-body-label">Yağ</div><div class="aw-body-val" id="awFat">—</div></div>
+          <div class="aw-body-item" id="awBmiWrap" style="display:none"><div class="aw-body-label">BMI</div><div class="aw-body-val" id="awBmi">—</div></div>
         </div>
       </div>
     </div>
   </div>
+
   <script>
-  // ============================================================
-  // Apple Watch panel — reads health_metrics from Supabase (written
-  // by the PerformHealth iOS app via /api/health-sync) and renders
-  // readiness, sleep, load, and biomarkers. No WHOOP, no OAuth.
-  // ============================================================
   (function () {
-    const $ = (id) => document.getElementById(id);
-    const errEl = $('whErr');
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const txt = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+    const show = (id, v) => { const e = $(id); if (e) e.style.display = v ? '' : 'none'; };
+    const errEl = $('awErr');
     function showErr(m) { if (!errEl) return; errEl.textContent = m || ''; errEl.style.display = m ? 'block' : 'none'; }
 
     const SUPA_URL = (window.DASH_SUPABASE_URL) || '';
     const SUPA_KEY = (window.DASH_SUPABASE_KEY) || '';
 
-    // ---- helpers ----
     const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
     function median(arr) {
       const a = arr.filter(v => v != null && !isNaN(v)).sort((x, y) => x - y);
@@ -715,41 +750,34 @@ main {
       const m = Math.floor(a.length / 2);
       return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
     }
-    function fmtMin(min) {
-      if (min == null) return '—';
-      const h = Math.floor(min / 60), m = Math.round(min % 60);
-      return (h > 0 ? h + 'h ' : '') + m + 'm';
-    }
-    function setText(id, v) { const el = $(id); if (el) el.textContent = v; }
-    function zone(el, c) { if (!el) return; el.className = 'wh-zone'; if (c) el.classList.add('z-' + c); }
+    function fmtMin(min) { if (min == null) return '—'; const h = Math.floor(min / 60), m = Math.round(min % 60); return (h > 0 ? h + 's ' : '') + m + 'dk'; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-    // ---- zone thresholds (tuned for Apple Watch / SDNN) ----
-    function readyZone(v) { if (v == null) return null; if (v >= 67) return 'good'; if (v >= 34) return 'warn'; return 'bad'; }
-    function sleepZone(p) { if (p == null) return null; if (p >= 85) return 'good'; if (p >= 70) return 'norm'; return 'warn'; }
-    function hrvZone(h)   { if (h == null) return null; if (h >= 60) return 'good'; if (h >= 40) return 'norm'; return 'warn'; }
-    function rhrZone(r)   { if (r == null) return null; if (r <= 55) return 'good'; if (r <= 70) return 'norm'; return 'warn'; }
-    function spo2Zone(s)  { if (s == null) return null; if (s >= 95) return 'good'; if (s >= 92) return 'norm'; if (s >= 88) return 'warn'; return 'bad'; }
-    function respZone(r)  { if (r == null) return null; if (r >= 12 && r <= 18) return 'good'; if (r >= 10 && r <= 22) return 'norm'; return 'warn'; }
-    function tempDevZone(d){ if (d == null) return null; const a = Math.abs(d); if (a <= 0.3) return 'good'; if (a <= 0.7) return 'norm'; return 'warn'; }
+    // Zones
+    function zone(el, c) { if (!el) return; el.className = 'aw-zone'; if (c) el.classList.add('z-' + c); }
+    function hrvZ(h) { if (h == null) return null; return h >= 60 ? 'good' : h >= 40 ? 'norm' : 'warn'; }
+    function rhrZ(r) { if (r == null) return null; return r <= 55 ? 'good' : r <= 70 ? 'norm' : 'warn'; }
+    function spo2Z(s) { if (s == null) return null; return s >= 95 ? 'good' : s >= 92 ? 'norm' : s >= 88 ? 'warn' : 'bad'; }
+    function respZ(r) { if (r == null) return null; return (r >= 12 && r <= 18) ? 'good' : (r >= 10 && r <= 22) ? 'norm' : 'warn'; }
+    function tempZ(d) { if (d == null) return null; const a = Math.abs(d); return a <= 0.3 ? 'good' : a <= 0.7 ? 'norm' : 'warn'; }
 
-    function ringStroke(score) { if (score >= 67) return '#6BE3A4'; if (score >= 34) return '#F2C063'; return '#FF8A8A'; }
-    function readyLabel(s) { if (s >= 67) return 'Go hard today'; if (s >= 34) return 'Moderate — listen to body'; return 'Recover today'; }
+    function ringColor(s) { return s >= 67 ? '#6BE3A4' : s >= 34 ? '#F2C063' : '#FF8A8A'; }
+    function readyLabel(s) { return s >= 67 ? 'Bugün zorla' : s >= 34 ? 'Dengeli git' : 'Dinlen'; }
 
     function verdict(rec) {
       if (rec == null) return null;
-      let cls = 'green', badge = 'GREEN', headline = "Push hard today. Body's primed — go for the PR, do the harder workout, take on the heavy task.";
-      if (rec < 67 && rec >= 34) { cls = 'yellow'; badge = 'YELLOW'; headline = "Moderate day. Train, but don't max out. Stick to planned volume, skip the max-effort sets."; }
-      else if (rec < 34) { cls = 'red'; badge = 'RED'; headline = 'Recover. Body is asking for rest — light movement, walk, mobility, sleep early.'; }
-      return { cls, badge, headline };
+      if (rec >= 67) return { cls:'green', badge:'YEŞİL', msg:'Vücudun hazır. Ağır antrenman, PR denemesi, zorlayıcı işler — bugün günü.' };
+      if (rec >= 34) return { cls:'yellow', badge:'SARI', msg:'Orta seviye gün. Antrenmana devam, ama maksimum zorlamaktan kaçın.' };
+      return { cls:'red', badge:'KIRMIZI', msg:'Toparlanma günü. Hafif hareket, yürüyüş, mobilite, erken uyu.' };
     }
 
-    // ---- readiness from a day's metrics vs personal baseline ----
+    // Readiness
     function computeReadiness(day, base) {
       const parts = [];
       if (day.hrv != null && base.hrv) parts.push([0.30, clamp(50 + 50 * Math.tanh((day.hrv - base.hrv) / (base.hrv * 0.3)), 0, 100)]);
-      else if (day.hrv != null)        parts.push([0.30, clamp((day.hrv - 25) / 55 * 100, 0, 100)]);
+      else if (day.hrv != null) parts.push([0.30, clamp((day.hrv - 25) / 55 * 100, 0, 100)]);
       if (day.resting_hr != null && base.rhr) parts.push([0.20, clamp(50 + 50 * Math.tanh((base.rhr - day.resting_hr) / (base.rhr * 0.12)), 0, 100)]);
-      else if (day.resting_hr != null)        parts.push([0.20, clamp((75 - day.resting_hr) / 25 * 100, 0, 100)]);
+      else if (day.resting_hr != null) parts.push([0.20, clamp((75 - day.resting_hr) / 25 * 100, 0, 100)]);
       if (day.sleep_total_min != null) parts.push([0.35, clamp(day.sleep_total_min / 450 * 100, 0, 100)]);
       if (day.respiratory_rate != null && base.resp) parts.push([0.075, clamp(100 - Math.abs(day.respiratory_rate - base.resp) * 25, 0, 100)]);
       if (day.wrist_temp_deviation != null) parts.push([0.075, clamp(100 - Math.abs(day.wrist_temp_deviation) * 60, 0, 100)]);
@@ -759,142 +787,157 @@ main {
       return Math.round(vsum / wsum);
     }
 
-    function showEx(id, show) { const el = $(id); if (el) el.style.display = show ? '' : 'none'; }
+    // Sparkline SVG
+    function sparkline(svgEl, values, color) {
+      if (!svgEl || !values || values.length < 2) { if (svgEl) svgEl.style.display = 'none'; return; }
+      const W = 60, H = 20, pad = 2;
+      const data = values.filter(v => v != null);
+      if (data.length < 2) { svgEl.style.display = 'none'; return; }
+      const min = Math.min(...data), max = Math.max(...data);
+      const range = max - min || 1;
+      const pts = data.map((v, i) => {
+        const x = pad + (i / (data.length - 1)) * (W - 2 * pad);
+        const y = H - pad - ((v - min) / range) * (H - 2 * pad);
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+      svgEl.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="' + (color || 'rgba(255,255,255,0.3)') + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      svgEl.style.display = 'block';
+    }
 
     function render(rows) {
-      if (!rows || !rows.length) { $('whDisc').style.display = ''; $('whConn').style.display = 'none'; return; }
-      $('whDisc').style.display = 'none'; $('whConn').style.display = '';
+      if (!rows || !rows.length) { show('awEmpty', true); show('awMain', false); return; }
+      show('awEmpty', false); show('awMain', true);
 
-      const latest = rows[0];                    // sorted day DESC
-      const base = {
-        hrv:  median(rows.map(r => r.hrv)),
-        rhr:  median(rows.map(r => r.resting_hr)),
-        resp: median(rows.map(r => r.respiratory_rate)),
-      };
+      const d = rows[0];
+      const base = { hrv: median(rows.map(r => r.hrv)), rhr: median(rows.map(r => r.resting_hr)), resp: median(rows.map(r => r.respiratory_rate)) };
 
-      // Readiness ring
-      const ready = computeReadiness(latest, base);
-      const ringEl = $('whRingFill');
+      // Ring
+      const ready = computeReadiness(d, base);
       const R = 96, C = 2 * Math.PI * R;
-      if (ringEl) { ringEl.style.strokeDasharray = C; }
+      const ring = $('awRingFill');
+      if (ring) ring.style.strokeDasharray = C;
       if (ready != null) {
-        setText('whRecNum', String(ready));
-        setText('whRecLabel', readyLabel(ready));
-        if (ringEl) { ringEl.style.strokeDashoffset = C * (1 - ready / 100); ringEl.style.stroke = ringStroke(ready); }
+        txt('awReadyNum', String(ready));
+        txt('awReadyLabel', readyLabel(ready));
+        if (ring) { ring.style.strokeDashoffset = C * (1 - ready / 100); ring.style.stroke = ringColor(ready); }
       } else {
-        setText('whRecNum', '—'); setText('whRecLabel', 'Not enough data');
-        if (ringEl) ringEl.style.strokeDashoffset = C;
+        txt('awReadyNum', '—'); txt('awReadyLabel', '');
+        if (ring) ring.style.strokeDashoffset = C;
       }
-
-      // Sleep stages
-      const rem = latest.sleep_rem_min, deep = latest.sleep_deep_min, core = latest.sleep_core_min, awake = latest.sleep_awake_min;
-      const total = latest.sleep_total_min;
-      if (total != null && total > 0) {
-        $('whStages').style.display = '';
-        const span = (rem || 0) + (deep || 0) + (core || 0) + (awake || 0);
-        const pct = (x) => span > 0 ? (100 * (x || 0) / span) : 0;
-        $('whBarRem').style.width   = pct(rem) + '%';
-        $('whBarDeep').style.width  = pct(deep) + '%';
-        $('whBarLight').style.width = pct(core) + '%';
-        $('whBarAwake').style.width = pct(awake) + '%';
-        setText('whRem', fmtMin(rem)); setText('whDeep', fmtMin(deep));
-        setText('whLight', fmtMin(core)); setText('whAwake', fmtMin(awake));
-        setText('whStagesMeta', fmtMin(total) + ' asleep');
-      } else { $('whStages').style.display = 'none'; }
-
-      // Sleep stat (score % + hours)
-      if (total != null) {
-        const sleepScore = Math.round(clamp(total / 450 * 100, 0, 100));
-        setText('whSleep', sleepScore + '%');
-        const qual = [];
-        if (deep != null && total) qual.push('Deep ' + Math.round(100 * deep / total) + '%');
-        if (rem != null && total)  qual.push('REM ' + Math.round(100 * rem / total) + '%');
-        setText('whSleepSub', qual.length ? qual.join(' · ') : fmtMin(total));
-        zone($('whZoneSleep'), sleepZone(sleepScore));
-      }
-
-      // Load (training load) + active kcal sub
-      const load = latest.training_load;
-      if (load != null) {
-        setText('whStrain', Number(load).toFixed(1));
-        if (latest.active_energy != null) setText('whStrainSub', Math.round(latest.active_energy) + ' kcal');
-        const loadVals = rows.map(r => r.training_load).filter(v => v != null);
-        const avg = loadVals.length ? loadVals.reduce((a, b) => a + b, 0) / loadVals.length : null;
-        let lz = 'norm';
-        if (avg) { if (load > avg * 1.4) lz = 'warn'; else if (load > avg * 0.8) lz = 'good'; else lz = 'norm'; }
-        zone($('whZoneStrain'), lz);
-      }
-
-      // HRV / RHR
-      if (latest.hrv != null) { setText('whHrv', String(Math.round(latest.hrv))); zone($('whZoneHrv'), hrvZone(latest.hrv)); }
-      if (latest.resting_hr != null) { setText('whRhr', String(Math.round(latest.resting_hr))); zone($('whZoneRhr'), rhrZone(latest.resting_hr)); }
-
-      // Biomarkers
-      const hasBio = (latest.wrist_temp_deviation != null) || (latest.spo2 != null) || (latest.respiratory_rate != null);
-      $('whBio').style.display = hasBio ? '' : 'none';
-      if (latest.wrist_temp_deviation != null) {
-        const d = Number(latest.wrist_temp_deviation);
-        setText('whSkin', (d >= 0 ? '+' : '') + d.toFixed(1) + '°C');
-        zone($('whZoneSkin'), tempDevZone(d));
-      }
-      if (latest.spo2 != null) { setText('whSpo2', Number(latest.spo2).toFixed(0) + '%'); zone($('whZoneSpo2'), spo2Zone(latest.spo2)); }
-      if (latest.respiratory_rate != null) { setText('whResp', Number(latest.respiratory_rate).toFixed(1) + ' br/min'); zone($('whZoneResp'), respZone(latest.respiratory_rate)); }
-
-      // Extras grid
-      let anyExtra = false;
-      function ex(cellId, valId, val, fmt) {
-        if (val == null) { showEx(cellId, false); return; }
-        showEx(cellId, true); anyExtra = true; setText(valId, fmt ? fmt(val) : String(val));
-      }
-      ex('exVo2', 'whVo2', latest.vo2max, v => Number(v).toFixed(1));
-      ex('exCardio', 'whCardioRec', latest.cardio_recovery, v => String(Math.round(v)));
-      ex('exSteps', 'whSteps', latest.steps, v => Number(v).toLocaleString());
-      ex('exExercise', 'whExercise', latest.exercise_min, v => String(Math.round(v)));
-      ex('exStand', 'whStand', latest.stand_hours, v => String(Math.round(v)));
-      ex('exActive', 'whActive', latest.active_energy, v => String(Math.round(v)));
-      ex('exWeight', 'whWeight', latest.weight_kg, v => Number(v).toFixed(1));
-      ex('exFat', 'whBodyFat', latest.body_fat_pct, v => Number(v).toFixed(1));
-      if (latest.distance_km != null) setText('whStepsSub', Number(latest.distance_km).toFixed(1) + ' km');
-      $('whExtras').style.display = anyExtra ? '' : 'none';
-
-      // Workouts
-      const wEl = $('whWorkouts');
-      const wk = Array.isArray(latest.workouts) ? latest.workouts : [];
-      if (wk.length) {
-        wEl.style.display = '';
-        wEl.innerHTML = wk.map(w => {
-          const meta = [Math.round(w.minutes) + ' min'];
-          if (w.kcal != null) meta.push(Math.round(w.kcal) + ' kcal');
-          if (w.avgHr != null) meta.push(Math.round(w.avgHr) + ' bpm');
-          return '<div class="wh-wk"><span class="wh-wk-type">' + esc(w.type || 'Workout') + '</span><span class="wh-wk-meta">' + esc(meta.join(' · ')) + '</span></div>';
-        }).join('');
-      } else { wEl.style.display = 'none'; wEl.innerHTML = ''; }
 
       // Verdict
       const v = verdict(ready);
       if (v) {
-        $('whVerdict').style.display = '';
-        const badge = $('whVerdictBadge');
-        badge.textContent = v.badge; badge.className = 'wh-verdict-badge ' + v.cls;
-        setText('whVerdictHead', v.headline);
+        show('awVerdict', true);
+        const badge = $('awVerdictBadge');
+        if (badge) { badge.textContent = v.badge; badge.className = 'aw-verdict-badge ' + v.cls; }
+        txt('awVerdictMsg', v.msg);
         const reasons = [];
-        if (total != null) { const sc = Math.round(clamp(total / 450 * 100, 0, 100)); reasons.push((sc >= 80 ? '✓' : '·') + ' Slept ' + fmtMin(total) + ' — ' + (sc >= 80 ? 'well rested.' : 'a bit short.')); }
-        if (latest.hrv != null) reasons.push((base.hrv && latest.hrv >= base.hrv ? '✓' : '·') + ' HRV ' + Math.round(latest.hrv) + 'ms' + (base.hrv ? ' vs ' + Math.round(base.hrv) + ' avg.' : '.'));
-        if (latest.resting_hr != null) reasons.push((base.rhr && latest.resting_hr <= base.rhr ? '✓' : '·') + ' RHR ' + Math.round(latest.resting_hr) + 'bpm' + (base.rhr ? ' vs ' + Math.round(base.rhr) + ' avg.' : '.'));
-        if (load != null) reasons.push('· Load ' + Number(load).toFixed(1) + ' logged.');
-        $('whVerdictReasons').innerHTML = reasons.map(esc).join('<br>');
+        const total = d.sleep_total_min;
+        if (total != null) { const sc = Math.round(clamp(total / 450 * 100, 0, 100)); reasons.push((sc >= 80 ? '✓' : '·') + ' ' + fmtMin(total) + ' uyku — ' + (sc >= 80 ? 'iyi dinlenmişsin.' : 'biraz yetersiz.')); }
+        if (d.hrv != null) reasons.push((base.hrv && d.hrv >= base.hrv ? '✓' : '·') + ' HRV ' + Math.round(d.hrv) + 'ms' + (base.hrv ? ' (ort. ' + Math.round(base.hrv) + ')' : ''));
+        if (d.resting_hr != null) reasons.push((base.rhr && d.resting_hr <= base.rhr ? '✓' : '·') + ' DNH ' + Math.round(d.resting_hr) + 'bpm' + (base.rhr ? ' (ort. ' + Math.round(base.rhr) + ')' : ''));
+        $('awVerdictReasons').innerHTML = reasons.map(esc).join('<br>');
+      } else { show('awVerdict', false); }
+
+      // Sleep
+      const total = d.sleep_total_min;
+      const rem = d.sleep_rem_min, deep = d.sleep_deep_min, core = d.sleep_core_min, awake = d.sleep_awake_min;
+      if (total != null && total > 0) {
+        show('awSleep', true);
+        const span = (rem || 0) + (deep || 0) + (core || 0) + (awake || 0);
+        const pct = x => span > 0 ? (100 * (x || 0) / span) : 0;
+        $('awBarRem').style.width = pct(rem) + '%';
+        $('awBarDeep').style.width = pct(deep) + '%';
+        $('awBarCore').style.width = pct(core) + '%';
+        $('awBarAwake').style.width = pct(awake) + '%';
+        txt('awSleepRem', fmtMin(rem)); txt('awSleepDeep', fmtMin(deep));
+        txt('awSleepCore', fmtMin(core)); txt('awSleepAwake', fmtMin(awake));
+        txt('awSleepMeta', fmtMin(total));
+      } else { show('awSleep', false); }
+
+      // Sleep score
+      if (total != null) {
+        const sleepScore = Math.round(clamp(total / 450 * 100, 0, 100));
+        txt('awSleepScore', sleepScore + '%');
+        const bits = [];
+        if (deep != null && total) bits.push('Derin ' + Math.round(100 * deep / total) + '%');
+        if (rem != null && total) bits.push('REM ' + Math.round(100 * rem / total) + '%');
+        txt('awSleepSub', bits.length ? bits.join(' · ') : fmtMin(total));
+        zone($('awZoneSleep'), sleepScore >= 85 ? 'good' : sleepScore >= 70 ? 'norm' : 'warn');
       }
+      sparkline($('awSparkSleep'), rows.map(r => r.sleep_total_min).reverse(), 'rgba(125,211,252,0.5)');
 
-      // Updated stamp
-      const when = latest.updated_at ? new Date(latest.updated_at) : null;
-      setText('whUpdated', when ? 'Updated ' + when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : latest.day);
+      // Load
+      const load = d.training_load;
+      if (load != null) {
+        txt('awLoad', Number(load).toFixed(1));
+        if (d.active_energy != null) txt('awLoadSub', Math.round(d.active_energy) + ' kcal');
+        const loadArr = rows.map(r => r.training_load).filter(v => v != null);
+        const avg = loadArr.length ? loadArr.reduce((a, b) => a + b, 0) / loadArr.length : null;
+        zone($('awZoneLoad'), avg ? (load > avg * 1.4 ? 'warn' : load > avg * 0.8 ? 'good' : 'norm') : 'norm');
+      }
+      sparkline($('awSparkLoad'), rows.map(r => r.training_load).reverse(), 'rgba(242,192,99,0.5)');
+
+      // HRV
+      if (d.hrv != null) { txt('awHrv', String(Math.round(d.hrv))); zone($('awZoneHrv'), hrvZ(d.hrv)); }
+      sparkline($('awSparkHrv'), rows.map(r => r.hrv).reverse(), 'rgba(107,227,164,0.5)');
+
+      // RHR
+      if (d.resting_hr != null) { txt('awRhr', String(Math.round(d.resting_hr))); zone($('awZoneRhr'), rhrZ(d.resting_hr)); }
+      sparkline($('awSparkRhr'), rows.map(r => r.resting_hr).reverse(), 'rgba(255,138,138,0.4)');
+
+      // Biomarkers
+      const hasBio = (d.wrist_temp_deviation != null) || (d.spo2 != null) || (d.respiratory_rate != null);
+      show('awBio', hasBio);
+      if (d.wrist_temp_deviation != null) { const v = Number(d.wrist_temp_deviation); txt('awTemp', (v >= 0 ? '+' : '') + v.toFixed(1) + '°C'); zone($('awZoneTemp'), tempZ(v)); }
+      if (d.spo2 != null) { txt('awSpo2', Number(d.spo2).toFixed(0) + '%'); zone($('awZoneSpo2'), spo2Z(d.spo2)); }
+      if (d.respiratory_rate != null) { txt('awResp', Number(d.respiratory_rate).toFixed(1) + '/dk'); zone($('awZoneResp'), respZ(d.respiratory_rate)); }
+
+      // Cardio
+      let anyCardio = false;
+      if (d.vo2max != null) { show('awVo2Wrap', true); txt('awVo2', Number(d.vo2max).toFixed(1)); anyCardio = true; } else show('awVo2Wrap', false);
+      if (d.cardio_recovery != null) { show('awCrWrap', true); txt('awCr', Math.round(d.cardio_recovery) + ' bpm'); anyCardio = true; } else show('awCrWrap', false);
+      show('awCardio', anyCardio);
+
+      // Activity
+      let anyAct = false;
+      function act(wrapId, valId, val, fmt) { if (val == null) { show(wrapId, false); return; } show(wrapId, true); anyAct = true; txt(valId, fmt(val)); }
+      act('awStepsWrap', 'awSteps', d.steps, v => Number(v).toLocaleString('tr-TR'));
+      act('awExWrap', 'awExercise', d.exercise_min, v => String(Math.round(v)));
+      act('awStandWrap', 'awStand', d.stand_hours, v => String(Math.round(v)));
+      act('awCalWrap', 'awCal', d.active_energy, v => String(Math.round(v)));
+      if (d.distance_km != null) txt('awStepsSub', Number(d.distance_km).toFixed(1) + ' km');
+      show('awActivity', anyAct);
+
+      // Workouts
+      const wk = Array.isArray(d.workouts) ? d.workouts : [];
+      const wkEl = $('awWorkouts');
+      if (wk.length && wkEl) {
+        show('awWorkouts', true);
+        wkEl.innerHTML = wk.map(w => {
+          const meta = [Math.round(w.minutes) + ' dk'];
+          if (w.kcal != null) meta.push(Math.round(w.kcal) + ' kcal');
+          if (w.avgHr != null) meta.push(Math.round(w.avgHr) + ' bpm');
+          return '<div class="aw-wk"><span class="aw-wk-type">' + esc(w.type || 'Antrenman') + '</span><span class="aw-wk-meta">' + esc(meta.join(' · ')) + '</span></div>';
+        }).join('');
+      } else { show('awWorkouts', false); }
+
+      // Body
+      let anyBody = false;
+      if (d.weight_kg != null) { show('awWeightWrap', true); txt('awWeight', Number(d.weight_kg).toFixed(1) + ' kg'); anyBody = true; } else show('awWeightWrap', false);
+      if (d.body_fat_pct != null) { show('awFatWrap', true); txt('awFat', Number(d.body_fat_pct).toFixed(1) + '%'); anyBody = true; } else show('awFatWrap', false);
+      if (d.bmi != null) { show('awBmiWrap', true); txt('awBmi', Number(d.bmi).toFixed(1)); anyBody = true; } else show('awBmiWrap', false);
+      show('awBody', anyBody);
+
+      // Updated
+      const when = d.updated_at ? new Date(d.updated_at) : null;
+      txt('awUpdated', when ? when.toLocaleTimeString('tr-TR', { hour:'numeric', minute:'2-digit' }) : d.day);
     }
-
-    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
     let supa = null;
     async function fetchAndRender() {
-      if (!window.supabase || !SUPA_URL || !SUPA_KEY) { showErr('Supabase not configured — set env vars on Vercel.'); $('whDisc').style.display = ''; $('whConn').style.display = 'none'; return; }
+      if (!window.supabase || !SUPA_URL || !SUPA_KEY) { show('awEmpty', true); show('awMain', false); return; }
       showErr('');
       try {
         if (!supa) supa = window.supabase.createClient(SUPA_URL, SUPA_KEY);
@@ -903,11 +946,11 @@ main {
         render(data || []);
       } catch (e) {
         showErr((e && e.message) ? e.message : String(e));
-        $('whDisc').style.display = ''; $('whConn').style.display = 'none';
+        show('awEmpty', true); show('awMain', false);
       }
     }
 
-    const refreshBtn = $('whRefresh');
+    const refreshBtn = $('awRefresh');
     if (refreshBtn) refreshBtn.addEventListener('click', async (e) => {
       const btn = e.currentTarget; btn.classList.add('spin');
       try { await fetchAndRender(); } finally { setTimeout(() => btn.classList.remove('spin'), 600); }
@@ -916,7 +959,7 @@ main {
     (async function init() {
       await fetchAndRender();
       if (supa) {
-        supa.channel('health_metrics_feed')
+        supa.channel('health_live')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'health_metrics' }, () => fetchAndRender())
           .subscribe();
       }
