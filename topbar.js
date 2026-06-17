@@ -204,8 +204,8 @@ body.topbar-modal-open {
     </a>
     <button class="topbar-water-add" id="topbarWaterAdd" aria-label="Log one drink" type="button">+</button>
   </div>
-  <a href="finance.html" class="topbar-finance-btn" id="topbarFinance" aria-label="Finance">
-    <span class="topbar-finance-icon">📊</span>
+  <a href="care.html" class="topbar-finance-btn" id="topbarFinance" aria-label="Bakım">
+    <span class="topbar-finance-icon">✨</span>
   </a>
 </header>
 `;
@@ -224,14 +224,15 @@ body.topbar-modal-open {
     <span class="bottombar-tab-icon">💪</span>
     <span>Fitness</span>
   </a>
+  <a href="care.html" class="bottombar-tab" data-page="care">
+    <span class="bottombar-tab-icon">✨</span>
+    <span>Bakım</span>
+  </a>
 </nav>
 `;
 
-  // Pages where we suppress the app chrome: finance has its own internal
-  // 4-tab bottom nav and self-contained back button.
   function isFinancePage() {
-    const p = (window.location.pathname || '').toLowerCase();
-    return p.endsWith('/finance.html') || p.endsWith('finance.html');
+    return false;
   }
   // When the water tracker is iframed inside health.html, the embedded
   // page shouldn't render its own chrome again.
